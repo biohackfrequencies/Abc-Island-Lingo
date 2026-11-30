@@ -288,18 +288,66 @@
   <script>
     (function () {
       var APP_STORE = "https://apps.apple.com/app/id6757818698";
+      var APP_STORE_CAMPAIGN = "https://apps.apple.com/app/apple-store/id6757818698";
       var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.papiamentolearn.app";
+      var APPLE_PROVIDER_TOKEN = "125372537";
+
+      function queryParams() {
+        try {
+          return new URLSearchParams(window.location.search);
+        } catch (e) {
+          return new URLSearchParams();
+        }
+      }
+
+      function campaignToken(params) {
+        var raw = params.get("utm_campaign") || "";
+        raw = String(raw).replace(/^\s+|\s+$/g, "").replace(/[\0-\x1F\x7F]/g, "");
+        if (raw.length > 40) raw = raw.slice(0, 40);
+        return raw;
+      }
+
+      function appStoreUrl(params) {
+        var ct = campaignToken(params);
+        if (!ct) return APP_STORE;
+        var url = new URL(APP_STORE_CAMPAIGN);
+        url.searchParams.set("pt", APPLE_PROVIDER_TOKEN);
+        url.searchParams.set("ct", ct);
+        url.searchParams.set("mt", "8");
+        return url.toString();
+      }
+
+      function playStoreUrl(params) {
+        var source = params.get("utm_source") || "";
+        var medium = params.get("utm_medium") || "";
+        var campaign = params.get("utm_campaign") || "";
+        if (!source && !medium && !campaign) return PLAY_STORE;
+        var parts = [];
+        if (source) parts.push("utm_source=" + source);
+        if (medium) parts.push("utm_medium=" + medium);
+        if (campaign) parts.push("utm_campaign=" + campaign);
+        var url = new URL(PLAY_STORE);
+        url.searchParams.set("referrer", parts.join("&"));
+        return url.toString();
+      }
 
       function storeDestination(ua, platform, maxTouchPoints) {
         ua = ua || "";
+        var params = queryParams();
         var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
           (platform === "MacIntel" && (maxTouchPoints || 0) > 1);
-        if (isIOS) return APP_STORE;
-        if (/Android/i.test(ua)) return PLAY_STORE;
+        if (isIOS) return appStoreUrl(params);
+        if (/Android/i.test(ua)) return playStoreUrl(params);
         return null;
       }
 
       window.storeDestination = storeDestination;
+
+      var params = queryParams();
+      var appLink = document.getElementById("app-store");
+      var playLink = document.getElementById("play-store");
+      if (appLink) appLink.href = appStoreUrl(params);
+      if (playLink) playLink.href = playStoreUrl(params);
 
       var dest = storeDestination(
         navigator.userAgent,
