@@ -106,6 +106,12 @@ const en = {
     flashcardsByCategory: 'By topic',
     flashcardsPracticeAll: 'Practice them anyway',
     flashcardsBack: 'Back to flashcards',
+    holidayEyebrow: 'Free this season',
+    holidayStart: 'Start the lesson',
+    holidayOffSeason: 'Holiday lesson',
+    holidayOffSeasonBody: 'Open any time. The banner returns next season.',
+    holidayDone: 'Done',
+    playPhrase: 'Play pronunciation',
 };
 
 const nl: typeof en = {
@@ -214,6 +220,12 @@ const nl: typeof en = {
     flashcardsByCategory: 'Per onderwerp',
     flashcardsPracticeAll: 'Toch oefenen',
     flashcardsBack: 'Terug naar flitskaarten',
+    holidayEyebrow: 'Gratis dit seizoen',
+    holidayStart: 'Start de les',
+    holidayOffSeason: 'Les voor de feestdagen',
+    holidayOffSeasonBody: 'Altijd te openen. De banner komt volgend seizoen terug.',
+    holidayDone: 'Klaar',
+    playPhrase: 'Uitspraak',
 };
 
 const es: typeof en = {
@@ -322,6 +334,12 @@ const es: typeof en = {
     flashcardsByCategory: 'Por tema',
     flashcardsPracticeAll: 'Practicarlas igual',
     flashcardsBack: 'Volver a las tarjetas',
+    holidayEyebrow: 'Gratis esta temporada',
+    holidayStart: 'Empezar la lección',
+    holidayOffSeason: 'Lección de fiestas',
+    holidayOffSeasonBody: 'Siempre disponible. El aviso vuelve la próxima temporada.',
+    holidayDone: 'Hecho',
+    playPhrase: 'Pronunciación',
 };
 
 export const messages = { en, nl, es };

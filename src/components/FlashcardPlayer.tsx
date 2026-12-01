@@ -8,6 +8,7 @@ import { displayPap } from '../utils/coursePlan';
 import { messages } from '../i18n/messages';
 import { useStore } from '../store/useStore';
 import { PaywallCard } from './PaywallCard';
+import { PhraseAudioButton } from './PhraseAudioButton';
 
 const FlashHeader: React.FC<{ label: string; trailing?: React.ReactNode }> = ({ label, trailing }) => (
     <header className="safe-top sticky top-0 z-50 flex items-center justify-between gap-3 bg-slate-900 px-4 pb-3">
@@ -143,6 +144,7 @@ export const FlashcardPlayer: React.FC = () => {
                     </>
                 )}
             </button>
+            <PhraseAudioButton phraseId={cardId} className="mt-4" />
             <label className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-300">
                 <input type="checkbox" checked={hint} onChange={(event) => setHint(event.target.checked)} data-testid="flashcard-hint" />
                 {copy.flashcardsHint}

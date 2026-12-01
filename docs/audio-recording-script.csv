@@ -1,0 +1,456 @@
+id,papiamentu,english
+bas-1,Bon dia,Good morning
+bas-2,Bon tardi,Good afternoon
+bas-3,Bon nochi,Good evening
+bas-4,Bon bini,Welcome
+bas-5,Danki,Thank you
+bas-6,Por fabor,Please
+bas-7,Ayó,Goodbye
+bas-8,Masha danki,Thank you very much
+bas-9,Mi ta bon,I am fine
+bas-10,Kon ta bai?,How are you?
+bas-11,Si,Yes
+bas-12,Nò,No
+bas-13,Kiko,What
+bas-14,Unda,Where
+bas-15,Ken,Who
+bas-q1,Dikon,Why
+bas-q2,Ki ora,What time/When
+bas-16,Mi ta,I am
+bas-17,Bo ta,You are
+bas-18,E ta,He/She/It is
+bas-19,Kiko esaki ta?,What is this?
+bas-20,Unda bo ta?,Where are you?
+bas-21,Ken e ta?,Who is he/she?
+num-1,Unu,One
+num-2,Dos,Two
+num-3,Tres,Three
+num-4,Kuater,Four
+num-5,Sinku,Five
+num-6,Seis,Six
+num-7,Shete,Seven
+num-8,Ocho,Eight
+num-9,Nuebe,Nine
+num-10,Dies,Ten
+num-11,Diesun,Eleven
+num-12,Diesdos,Twelve
+num-15,Diessinku,Fifteen
+num-20,Binti,Twenty
+num-21,Bintiun,Twenty-one
+num-30,Trinta,Thirty
+num-40,Kuarenta,Forty
+num-50,Sinkuenta,Fifty
+num-60,Sesenta,Sixty
+num-70,Setenta,Seventy
+num-80,Ochenta,Eighty
+num-90,Nobenta,Ninety
+num-100,Shen,One Hundred
+num-200,Dosshen,Two Hundred
+num-500,Sinkushen,Five Hundred
+num-1000,Mil,One Thousand
+sent-num-1,Mi tin trinta aña,I am thirty years old
+sent-num-2,Esaki ta kosta shen florin,This costs one hundred florins
+sent-num-3,Tin mil hende,There are a thousand people
+col-1,Kòrá,Red
+col-2,Blou,Blue
+col-3,Bèrdè,Green
+col-4,Hel,Yellow
+col-5,Pretu,Black
+col-6,Blanku,White
+col-7,Oraño,Orange
+col-8,Gris,Grey
+col-9,Rosa,Pink
+col-10,Biña,Purple
+col-11,Maron,Brown
+sent-col-1,E outo ta kòrá,The car is red
+sent-col-2,E shelu ta blou,The sky is blue
+sent-col-3,Mi gusta bo kamisa rosa,I like your pink shirt
+sent-col-4,E flor ta biña,The flower is purple
+fam-1,Tata,Father
+fam-2,Mama,Mother
+fam-3,Ruman,Sibling
+fam-4,Ruman hòmber,Brother
+fam-5,Ruman muhé,Sister
+fam-6,Wela,Grandmother
+fam-7,Welo,Grandfather
+fam-8,Mi mama,My mother
+fam-9,Mi ruman hòmber ta haltu,My brother is tall
+fam-10,Mi ta stima mi famia,I love my family
+emo-1,Kontentu,Happy
+emo-2,Tristu,Sad
+emo-3,Rabia,Angry
+emo-4,Kansá,Tired
+emo-5,Mi ta kontentu,I am happy
+food-1,Awa,Water
+food-2,Pan,Bread
+food-3,Kòfi,Coffee
+food-4,Té,Tea
+food-5,Aros,Rice
+food-6,Galiña,Chicken
+food-7,Piská,Fish
+food-8,Mi kièr awa,I want water
+food-9,Mi ta bebe kòfi,I drink coffee
+food-10,E kuminda ta bon,The food is good
+rest-1,Kuenta,Bill
+rest-2,Mesa,Table
+rest-3,Desayuno,Breakfast
+rest-4,Kuminda di mèrdia,Lunch
+rest-5,Sena,Dinner
+rest-6,Serbes,Beer
+rest-7,Dushi,Tasty/Sweet
+rest-8,E kuenta por fabor,The bill please
+rest-9,Mi kièr kome,I want to eat
+rest-10,Bo tin...?,Do you have...?
+rest-11,Un serbes por fabor,One beer please
+shop-6,Mi por pasa esaki?,Can I try this on?
+shop-7,Bo tin e risibu?,Do you have the receipt?
+shop-8,Kuantu deskuento tin?,How much discount is there?
+shop-9,Mi ta buska un regalo,I am looking for a gift
+soc-extra-1,Pasa un bon dia,Have a nice day
+soc-extra-2,Te después,See you later
+soc-extra-3,Kiko bo ta hasi awe?,What are you doing today?
+soc-meet-1,Liber,Free/Available
+soc-meet-2,Okupá,Busy
+soc-meet-3,Ban,Let's go
+soc-meet-4,Awe nochi,Tonight
+soc-meet-5,Idea,Idea
+soc-meet-6,Mi ta liber,I am free
+soc-meet-7,Ban kome algu,Let's eat something
+soc-meet-8,Bo kièr bai?,Do you want to go?
+wea-1,Solo,Sun
+wea-2,Bientu,Wind
+wea-3,Nubia,Cloud
+wea-4,Laman,Sea
+wea-5,Awa ta kai,It is raining
+wea-6,Friu,Cold
+wea-7,Kayente,Hot
+wea-8,E solo ta kayente,The sun is hot
+wea-9,E laman ta bunita,The sea is beautiful
+hse-1,Kas,House
+hse-2,Kushina,Kitchen
+hse-3,Kamber,Bedroom
+hse-4,Baño,Bathroom
+hse-5,Sala,Living Room
+hse-6,Bentana,Window
+hse-7,Porta,Door
+hse-8,Chikí,Small
+hse-9,Grandi,Big
+hse-10,Esaki ta mi kas,This is my house
+hse-11,E kushina ta grandi,The kitchen is big
+dir-1,Robes,Left
+dir-2,Drechi,Right
+dir-3,Padilanti,Straight
+dir-4,Sigui padilanti,Go straight
+dir-5,Bira robes,Turn left
+dir-7,Aki,Here
+dir-8,Aya,There
+dir-9,Unda e laman ta?,Where is the sea?
+dir-10,E ta serka,It is close
+plc-1,Skol,School
+plc-2,Hospital,Hospital
+plc-3,Botika,Pharmacy
+plc-4,Supermerkado,Supermarket
+plc-5,Brùg,Bridge
+plc-6,Kaya,Street
+plc-7,Aeropuerto,Airport
+plc-8,Mi ta bai skol,I go to school
+plc-9,E hotèl ta grandi,The hotel is big
+plc-10,E kaya ta largu,The street is long
+pro-1,Mi,I
+pro-2,Bo,You
+pro-3,E,He/She/It
+pro-4,Nos,We
+pro-5,Boso,You (All)
+pro-6,Nan,They
+pro-8,Bo tin,You have
+pro-9,Nos ta bai,We go
+v-1,Ta,To be
+v-2,Tin,To have
+v-3,Bai,To go
+v-4,Bin,To come
+v-5,Kome,To eat
+v-6,Bebe,To drink
+v-7,Drumi,To sleep
+v-8,E ta drumi,He sleeps
+v-9,Mi ta bai,I am going
+v-10,Bo tin plaka,You have money
+v-11,Nos ta famia,We are family
+v-12,Traha,To work
+v-13,Baila,To dance
+v-14,Lesa,To read
+v-15,Skirbi,To write
+v-16,Kore,To run/drive
+v-17,Hunga,To play
+v-18,Siña,To learn
+v-19,Wak,To watch/look
+v-20,Kumpra,To buy
+v-sent-1,Mi ta traha tur dia,I work every day
+v-sent-2,Nos ta baila salsa,We dance salsa
+v-sent-3,E ta lesa un buki,He reads a book
+v-sent-4,Bo ta skirbi bon,You write well
+v-sent-5,Mi ta kore mainta,I run in the morning
+v-sent-6,E mucha ta hunga,The child is playing
+v-sent-7,Nos ta siña Papiamentu,We are learning Papiamentu
+v-sent-8,Bo ta wak TV?,Are you watching TV?
+prep-1,Riba,On
+prep-2,Bou di,Under
+prep-3,Promé,Before
+prep-4,Después,After
+shop-1,Kuantu,How much
+shop-2,Barata,Cheap
+shop-3,Karu,Expensive
+shop-4,Plaka,Money
+shop-5,Kuantu esaki ta kosta?,How much does this cost?
+wrk-1,Trabou,Work/Job
+wrk-2,Ofisina,Office
+wrk-3,Reunion,Meeting
+wrk-4,Hefe,Boss
+wrk-5,Kolega,Colleague
+wrk-6,Solisitá,To apply (job)
+wrk-7,Mi tin un reunion importante,I have an important meeting
+wrk-8,E trabou ta difísil,The work is difficult
+hlt-1,Salú,Health
+hlt-2,Dòkter,Doctor
+hlt-3,Doló,Pain
+hlt-4,Remedi,Medicine
+hlt-5,Kurpa,Body
+hlt-6,Mi tin doló di kabes,I have a headache
+hlt-7,Mi mester bai dòkter,I need to go to the doctor
+nat-1,Naturalesa,Nature
+nat-2,Palu,Tree
+nat-3,Flor,Flower
+nat-4,Seru,Hill/Mountain
+nat-5,Bestia,Animal
+nat-6,E naturalesa di Aruba ta bunita,The nature of Aruba is beautiful
+abs-1,Opinion,Opinion
+abs-2,Pensamentu,Thought
+abs-3,Libertat,Freedom
+abs-4,Futuro,Future
+abs-5,Kere,To believe
+abs-6,Segun mi opinion,In my opinion
+abs-7,Nos mester pensa riba e futuro,We must think about the future
+abs-8,Kiko ta bo pensamentu?,What is your thought?
+soc-1,Nòmber,Name
+soc-2,Biba,To live
+soc-3,Papia,To speak
+soc-4,Komprendé,To understand
+soc-5,Mi yama...,My name is...
+soc-6,Kon yama bo?,What is your name?
+soc-7,Unda bo ta biba?,Where do you live?
+soc-8,Mi ta biba na Aruba,I live in Aruba
+soc-9,Bo ta papia Papiamentu?,Do you speak Papiamentu?
+soc-10,Mi no ta komprendé bon,I do not understand well
+soc-11,Pasa un bon dia,Have a nice day
+gram-go-pres,Mi ta bai skol,I am going to school
+gram-go-past-imp,Mi tabata bai skol,I was going to school
+gram-go-past-perf,Mi a bai skol,I went to school
+gram-go-fut,Lo mi bai skol,I will go to school
+gram-eat-pres,E ta kome pan,He is eating bread
+gram-eat-past-imp,E tabata kome pan,He was eating bread
+gram-eat-past-perf,E a kome pan,He ate bread
+gram-eat-fut,Lo e kome pan,He will eat bread
+gram-sleep-pres,Nan ta drumi,They are sleeping
+gram-sleep-past-imp,Nan tabata drumi,They were sleeping
+gram-sleep-fut,Lo nan drumi,They will sleep
+gram-work-pres,Mi ta traha duru,I am working hard
+gram-work-past,Mi tabata traha ayera,I was working yesterday
+gram-work-fut,Lo mi traha mañan,I will work tomorrow
+gram-play-pres,E mucha ta hunga,The child is playing
+gram-play-past,E mucha tabata hunga,The child was playing
+gram-play-fut,Lo e mucha hunga,The child will play
+gram-read-pres,Nos ta lesa buki,We are reading a book
+gram-read-past,Nos a lesa e buki,We read the book (finished)
+gram-read-fut,Nos lo lesa después,We will read later
+drk-1,Refresko,Soda
+drk-2,Djus,Juice
+drk-3,Lechi,Milk
+drk-4,Batido,Shake
+drk-5,Mi kièr un refresko,I want a soda
+sup-1,Garoshi,Cart
+sup-2,Kaha,Cash register
+sup-3,Bolsa,Bag
+sup-4,Oferta,Offer
+sup-5,Unda e lechi ta?,Where is the milk?
+sup-6,Mi mester un bolsa,I need a bag
+soc-gen-4,Kon yama bo?,What is your name?
+soc-gen-5,Mi nòmber ta...,My name is...
+soc-gen-6,Di nada,You are welcome
+soc-gen-7,Pordon,Excuse me
+soc-gen-8,Ata,Here is/There is
+ani-1,Kachó,Dog
+ani-2,Pushi,Cat
+ani-3,Kabai,Horse
+ani-4,Yuana,Iguana
+ani-5,Turtuga,Turtle
+ani-6,Prikichi,Parakeet
+ani-8,Baka,Cow
+ani-9,Blenchi,Hummingbird
+ani-10,Chuchubi,Mockingbird
+city-1,Banko,Bank
+city-2,Parke,Park
+city-3,Warda di Polis,Police Station
+city-4,Misa,Church
+city-5,Biblioteka,Library
+city-6,Sinema,Cinema
+city-7,Stadion,Stadium
+city-8,Stashon di gasolin,Gas Station
+trav-1,Pasport,Passport
+trav-2,Maleta,Suitcase
+trav-3,Avion,Airplane
+trav-4,Boto,Boat
+trav-5,Karchi,Ticket
+trav-6,Taksi,Taxi
+trav-7,Bus,Bus
+trav-8,Yabi,Key
+food-ing-1,Suku,Sugar
+food-ing-2,Salu,Salt
+food-ing-3,Peper,Pepper
+food-ing-4,Manteka,Butter
+food-ing-5,Keshi,Cheese
+food-ing-6,Ham,Ham
+food-ing-7,Webu,Egg
+food-ing-8,Karni,Meat
+food-ing-9,Fruta,Fruit
+food-ing-10,Bèrdura,Vegetables
+food-fv-1,Apel,Apple
+food-fv-2,Bakoba,Banana
+food-fv-3,Lamunchi,Lemon/Lime
+food-fv-4,Tomati,Tomato
+food-fv-5,Siboyo,Onion
+food-fv-6,Batata,Potato
+food-fv-7,Sla,Lettuce
+sent-nat-1,E kachó ta kore duru,The dog runs fast
+sent-nat-2,E pushi ta drumi riba kama,The cat sleeps on the bed
+sent-nat-3,Mi ta stima kore kabai,I love riding horses
+sent-nat-4,E yuana ta kome blachi,The iguana eats leaves
+sent-nat-5,E turtuga ta landa den laman,The turtle swims in the sea
+sent-cit-1,Mi mester bai banko awe,I need to go to the bank today
+sent-cit-2,Nos ta kana den parke,We walk in the park
+sent-cit-3,E warda di polis ta leu,The police station is far
+sent-cit-4,Nan ta bai misa diadomingo,They go to church on Sunday
+sent-cit-5,Nos ta wak pelíkula na sinema,We watch movies at the cinema
+sent-trv-1,Bo tin bo pasport?,Do you have your passport?
+sent-trv-2,Mi maleta ta pisa,My suitcase is heavy
+sent-trv-3,E avion ta grandi,The airplane is big
+sent-trv-4,Mi tin mi karchi di avion,I have my plane ticket
+sent-trv-5,E boto ta riba awa,The boat is on the water
+sent-food-1,Bo kièr suku den bo kòfi?,Do you want sugar in your coffee?
+sent-food-2,E sòpi falta salu,The soup lacks salt
+sent-food-3,Pone manteka riba e pan,Put butter on the bread
+sent-food-4,Mi gusta kome keshi,I like eating cheese
+sent-food-5,E fruta ta dushi,The fruit is delicious
+fam-ext-1,Tio,Uncle
+fam-ext-2,Tanta,Aunt
+fam-ext-3,Prima,Cousin (female)
+fam-ext-4,Primu,Cousin (male)
+fam-ext-5,Subrina,Niece
+fam-ext-6,Subrino,Nephew
+fam-ext-7,Nieto,Grandchild
+sent-fam-1,Mi tio ta traha na banko,My uncle works at the bank
+sent-fam-2,E ta mi prima faborito,She is my favorite cousin
+sent-fam-3,Mi tanta ta biba na Aruba,My aunt lives in Aruba
+rout-1,Lanta,To get up/Wake up
+rout-2,Baña,To bathe/Shower
+rout-3,Bistí,To dress/Get dressed
+rout-7,Limpia,To clean
+sent-rout-1,Mi ta lanta trempan,I wake up early
+sent-rout-2,Bo mester baña tur dia,You must bathe every day
+sent-rout-3,Nos ta kome sena anochi,We eat dinner at night
+sent-rout-4,E mucha ta drumi hopi,The child sleeps a lot
+cloth-1,Kamisa,Shirt
+cloth-2,Karson,Pants/Trousers
+cloth-3,Sapatu,Shoes
+cloth-4,Bistí,Dress/Clothes
+cloth-5,Faha,Belt
+cloth-6,Sok,Sock
+cloth-7,Pèchi,Cap
+sent-cloth-1,Mi kamisa ta kòrá,My shirt is red
+sent-cloth-2,Bo sapatu ta nobo,Your shoes are new
+sent-cloth-3,E tin un karson blou,He has blue pants
+hous-rm-2,Sofá,Sofa/Couch
+hous-rm-4,Stul,Chair
+hous-rm-5,Televishon,Television
+hous-rm-6,Kama,Bed
+hous-rm-7,Kashi,Cupboard/Closet
+hous-rm-8,Fòrnu,Stove/Oven
+hous-rm-9,Frishidèr,Fridge
+hous-rm-10,W.C.,Toilet
+sent-hous-1,E sofá ta nobo,The sofa is new
+sent-hous-2,Pone e pan riba mesa,Put the bread on the table
+sent-hous-3,Mi ta wak televishon,I am watching television
+sent-hous-4,E kama ta grandi,The bed is big
+nat-env-1,Laman,Beach/Sea
+nat-env-2,Santu,Sand
+nat-env-3,Baranka,Rock
+nat-env-4,Hòfi,Garden
+nat-env-6,Luna,Moon
+nat-env-7,Strea,Star
+nat-env-8,Seru,Hill/Mountain
+sent-env-1,Nos ta bai laman,We are going to the sea
+sent-env-2,E flornan ta bunita,The flowers are beautiful
+sent-env-3,Mira e luna den shelu,Look at the moon in the sky
+sent-env-4,E santu ta kayente,The sand is hot
+plur-1,Flornan,Flowers
+plur-2,Kasnan,Houses
+plur-3,Bukinan,Books
+plur-4,Autonan,Cars
+plur-5,Muchanan,Children
+plur-6,Dianan,Days
+plur-7,Hendenan,People
+sent-plur-2,Tin hopi autonan riba kaya,There are many cars on the street
+sent-plur-3,E muchanan ta hunga,The children are playing
+sent-plur-4,Nos tin dos kasnan,We have two houses
+trans-1,Outo,Car
+trans-2,Autobus,Bus
+trans-3,Konvoi,Convoy/Bus (Big Bus)
+trans-5,Baiskel,Bicycle
+trans-6,Bròmer,Moped/Scooter
+trans-7,Wil,Wheel
+sent-trans-1,Mi ta kore outo,I drive a car
+sent-trans-2,E taksi ta kosta hopi,The taxi costs a lot
+sent-trans-3,Warda riba e konvoi,Wait for the bus
+pub-2,Pòstkantor,Post Office
+pub-6,Plasa,Square/Market
+sent-pub-1,Mi mester bai banko,I need to go to the bank
+sent-pub-2,E misa ta bieu,The church is old
+sent-pub-3,Unda e warda di polis ta?,Where is the police station?
+bus-1,Invershon,Investment
+bus-2,Presupuesto,Budget
+bus-3,Negosiashon,Negotiation
+bus-4,Ganashi,Profit
+bus-5,Pèrdida,Loss
+bus-6,Maneho,Management/Policy
+bus-7,Kontrato,Contract
+sent-bus-1,Nos mester sera un trato,We need to close a deal
+sent-bus-2,E presupuesto ta aprobá,The budget is approved
+sent-bus-3,Atentamente,Sincerely (Formal)
+acad-1,Teoria,Theory
+acad-2,Hipótesis,Hypothesis
+acad-3,Análisis,Analysis
+acad-4,Konklushon,Conclusion
+acad-5,Investigashon,Research
+acad-6,Argumento,Argument
+sent-acad-1,E análisis ta mustra,The analysis shows
+sent-acad-3,Kiko ta bo konklushon?,What is your conclusion?
+hol-bon-pasku,Bon Pasku,Merry Christmas
+hol-felis-pasku,Felis Pasku,Happy Christmas
+hol-felis-ana-nobo,Felis Aña Nobo,Happy New Year
+hol-bon-ana,Bon Aña,A prosperous new year
+hol-bon-pasku-felis-ana,Bon Pasku i un felis Aña Nobo!,Merry Christmas and a happy New Year!
+hol-pasku-di-nasementu,Pasku di Nasementu,Christmas
+hol-ana-nobo,Aña Nobo,New Year
+hol-ana-bieu,Aña Bieu,New Year's Eve
+hol-regalo,Regalo,Gift
+hol-pagara,Pagara,A long roll of fireworks
+hol-strea-di-pasku,Strea di Pasku,Christmas star
+hol-palu-di-pasku,Palu di Pasku,Christmas tree
+hol-kantika-di-pasku,Kantika di Pasku,Christmas song
+hol-kandela,Kandela,Candle
+hol-tarheta-di-pasku,Tarheta di Pasku,Christmas card
+hol-ham-di-pasku,Ham di Pasku,Christmas ham
+hol-henter-famia,Bon Pasku pa henter famia!,Merry Christmas to the whole family!
+hol-desea,Mi ta deseá bo un felis Aña Nobo.,I wish you a happy New Year.
+hol-ponche-krema,Ponche krema,Creamy rum punch
+hol-bolo-pretu,Bolo pretu,Dark holiday cake
+hol-ferf-kas,Fèrf kas,Paint the house for the holidays
+hol-tambu,Tambú,Traditional drum music

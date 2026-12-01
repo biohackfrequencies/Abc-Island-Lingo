@@ -1,0 +1,288 @@
+{
+  "lessons": [
+    {
+      "id": "season-bon-pasku",
+      "title": "Bon Pasku i Felis Aña Nobo!",
+      "premium": false,
+      "level": "A1",
+      "showFrom": "12-01",
+      "showUntil": "01-10",
+      "keepReachable": true,
+      "description": {
+        "en": "Free Christmas and New Year phrases in Papiamentu.",
+        "nl": "Gratis kerst- en nieuwjaarszinnen in het Papiaments.",
+        "es": "Frases gratis de Navidad y Año Nuevo en papiamentu."
+      },
+      "phrases": [
+        { "id": "hol-bon-pasku", "papiamento": "Bon Pasku", "en": "Merry Christmas", "nl": "Fijne kerst", "es": "Feliz Navidad", "partOfSpeech": "phrase" },
+        { "id": "hol-felis-pasku", "papiamento": "Felis Pasku", "en": "Happy Christmas", "nl": "Vrolijk kerstfeest", "es": "Felices Pascuas", "partOfSpeech": "phrase" },
+        { "id": "hol-felis-ana-nobo", "papiamento": "Felis Aña Nobo", "en": "Happy New Year", "nl": "Gelukkig nieuwjaar", "es": "Feliz Año Nuevo", "partOfSpeech": "phrase" },
+        { "id": "hol-bon-ana", "papiamento": "Bon Aña", "en": "A prosperous new year", "nl": "Een voorspoedig nieuwjaar", "es": "Un próspero año nuevo", "partOfSpeech": "phrase" },
+        { "id": "hol-bon-pasku-felis-ana", "papiamento": "Bon Pasku i un felis Aña Nobo!", "en": "Merry Christmas and a happy New Year!", "nl": "Fijne kerst en een gelukkig nieuwjaar!", "es": "¡Feliz Navidad y un feliz Año Nuevo!", "partOfSpeech": "phrase" },
+        { "id": "hol-pasku-di-nasementu", "papiamento": "Pasku di Nasementu", "en": "Christmas", "nl": "Kerstmis", "es": "Navidad", "partOfSpeech": "phrase" },
+        { "id": "hol-ana-nobo", "papiamento": "Aña Nobo", "en": "New Year", "nl": "Nieuwjaar", "es": "Año Nuevo", "partOfSpeech": "phrase" },
+        { "id": "hol-ana-bieu", "papiamento": "Aña Bieu", "en": "New Year's Eve", "nl": "Oudjaar", "es": "Nochevieja", "partOfSpeech": "phrase" },
+        { "id": "hol-regalo", "papiamento": "Regalo", "en": "Gift", "nl": "Cadeau", "es": "Regalo", "partOfSpeech": "noun" },
+        { "id": "hol-pagara", "papiamento": "Pagara", "en": "A long roll of fireworks", "nl": "Een lange rol vuurwerk", "es": "Una tira larga de petardos", "partOfSpeech": "noun" },
+        { "id": "hol-strea-di-pasku", "papiamento": "Strea di Pasku", "en": "Christmas star", "nl": "Kerstster", "es": "Estrella de Navidad", "partOfSpeech": "phrase" },
+        { "id": "hol-palu-di-pasku", "papiamento": "Palu di Pasku", "en": "Christmas tree", "nl": "Kerstboom", "es": "Árbol de Navidad", "partOfSpeech": "phrase" },
+        { "id": "hol-kantika-di-pasku", "papiamento": "Kantika di Pasku", "en": "Christmas song", "nl": "Kerstlied", "es": "Villancico", "partOfSpeech": "phrase" },
+        { "id": "hol-kandela", "papiamento": "Kandela", "en": "Candle", "nl": "Kaars", "es": "Vela", "partOfSpeech": "noun" },
+        { "id": "hol-tarheta-di-pasku", "papiamento": "Tarheta di Pasku", "en": "Christmas card", "nl": "Kerstkaart", "es": "Tarjeta de Navidad", "partOfSpeech": "phrase" },
+        { "id": "hol-ham-di-pasku", "papiamento": "Ham di Pasku", "en": "Christmas ham", "nl": "Kerstham", "es": "Jamón de Navidad", "partOfSpeech": "phrase" },
+        { "id": "hol-henter-famia", "papiamento": "Bon Pasku pa henter famia!", "en": "Merry Christmas to the whole family!", "nl": "Fijne kerst voor de hele familie!", "es": "¡Feliz Navidad para toda la familia!", "partOfSpeech": "phrase" },
+        { "id": "hol-desea", "papiamento": "Mi ta deseá bo un felis Aña Nobo.", "en": "I wish you a happy New Year.", "nl": "Ik wens je een gelukkig nieuwjaar.", "es": "Te deseo un feliz Año Nuevo.", "partOfSpeech": "phrase" },
+        { "id": "hol-ponche-krema", "papiamento": "Ponche krema", "en": "Creamy rum punch", "nl": "Romige punch met rum", "es": "Ponche cremoso con ron", "partOfSpeech": "phrase" },
+        { "id": "hol-bolo-pretu", "papiamento": "Bolo pretu", "en": "Dark holiday cake", "nl": "Donkere feestcake", "es": "Torta oscura de fiesta", "partOfSpeech": "phrase" },
+        { "id": "hol-ferf-kas", "papiamento": "Fèrf kas", "en": "Paint the house for the holidays", "nl": "Het huis verven voor de feestdagen", "es": "Pintar la casa para las fiestas", "partOfSpeech": "phrase" },
+        { "id": "hol-tambu", "papiamento": "Tambú", "en": "Traditional drum music", "nl": "Traditionele trommelmuziek", "es": "Música tradicional de tambor", "partOfSpeech": "noun" }
+      ],
+      "questions": [
+        {
+          "type": "translate",
+          "audio": "hol-bon-pasku",
+          "prompt": {
+            "en": "How do you say “Merry Christmas”?",
+            "nl": "Hoe zeg je “Fijne kerst”?",
+            "es": "¿Cómo se dice “Feliz Navidad”?"
+          },
+          "options": ["Bon Pasku", "Aña Bieu", "Kandela"],
+          "answer": "Bon Pasku"
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-felis-ana-nobo",
+          "prompt": {
+            "en": "How do you say “Happy New Year”?",
+            "nl": "Hoe zeg je “Gelukkig nieuwjaar”?",
+            "es": "¿Cómo se dice “Feliz Año Nuevo”?"
+          },
+          "options": ["Felis Aña Nobo", "Regalo", "Bolo pretu"],
+          "answer": "Felis Aña Nobo"
+        },
+        {
+          "type": "spelling",
+          "audio": "hol-regalo",
+          "prompt": {
+            "en": "Type the Papiamentu for “Gift”.",
+            "nl": "Typ het Papiaments voor “Cadeau”.",
+            "es": "Escribe en papiamentu “Regalo”."
+          },
+          "answer": "Regalo"
+        },
+        {
+          "type": "spelling",
+          "audio": "hol-pagara",
+          "prompt": {
+            "en": "Type the Papiamentu for “A long roll of fireworks”.",
+            "nl": "Typ het Papiaments voor “Een lange rol vuurwerk”.",
+            "es": "Escribe en papiamentu “Una tira larga de petardos”."
+          },
+          "answer": "Pagara",
+          "explanation": {
+            "en": "A pagara is a long roll of fireworks. People set them off from Christmas through New Year’s Eve.",
+            "nl": "Een pagara is een lange rol vuurwerk. Die gaat af van kerst tot oudjaar.",
+            "es": "Una pagara es una tira larga de petardos. Se enciende desde Navidad hasta Nochevieja."
+          }
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-pasku-di-nasementu",
+          "prompt": {
+            "en": "Which phrase means “Christmas”?",
+            "nl": "Welke zin betekent “Kerstmis”?",
+            "es": "¿Qué frase significa “Navidad”?"
+          },
+          "options": ["Pasku di Nasementu", "Aña Nobo", "Ponche krema"],
+          "answer": "Pasku di Nasementu"
+        },
+        {
+          "type": "order",
+          "audio": "hol-henter-famia",
+          "prompt": {
+            "en": "Form the sentence: “Merry Christmas to the whole family!”",
+            "nl": "Maak de zin: “Fijne kerst voor de hele familie!”",
+            "es": "Forma la frase: “¡Feliz Navidad para toda la familia!”"
+          },
+          "options": ["Bon", "Pasku", "pa", "henter", "famia!"],
+          "answer": "Bon Pasku pa henter famia!"
+        },
+        {
+          "type": "order",
+          "audio": "hol-desea",
+          "prompt": {
+            "en": "Form the sentence: “I wish you a happy New Year.”",
+            "nl": "Maak de zin: “Ik wens je een gelukkig nieuwjaar.”",
+            "es": "Forma la frase: “Te deseo un feliz Año Nuevo.”"
+          },
+          "options": ["Mi", "ta", "deseá", "bo", "un", "felis", "Aña", "Nobo."],
+          "answer": "Mi ta deseá bo un felis Aña Nobo."
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-ana-bieu",
+          "prompt": {
+            "en": "Which phrase means “New Year’s Eve”?",
+            "nl": "Welke zin betekent “Oudjaar”?",
+            "es": "¿Qué frase significa “Nochevieja”?"
+          },
+          "options": ["Aña Bieu", "Aña Nobo", "Ham di Pasku"],
+          "answer": "Aña Bieu"
+        },
+        {
+          "type": "spelling",
+          "audio": "hol-strea-di-pasku",
+          "prompt": {
+            "en": "Type the Papiamentu for “Christmas star”.",
+            "nl": "Typ het Papiaments voor “Kerstster”.",
+            "es": "Escribe en papiamentu “Estrella de Navidad”."
+          },
+          "answer": "Strea di Pasku"
+        },
+        {
+          "type": "spelling",
+          "audio": "hol-palu-di-pasku",
+          "prompt": {
+            "en": "Type the Papiamentu for “Christmas tree”.",
+            "nl": "Typ het Papiaments voor “Kerstboom”.",
+            "es": "Escribe en papiamentu “Árbol de Navidad”."
+          },
+          "answer": "Palu di Pasku"
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-kantika-di-pasku",
+          "prompt": {
+            "en": "Which phrase means “Christmas song”?",
+            "nl": "Welke zin betekent “Kerstlied”?",
+            "es": "¿Qué frase significa “Villancico”?"
+          },
+          "options": ["Kantika di Pasku", "Tambú", "Tarheta di Pasku"],
+          "answer": "Kantika di Pasku"
+        },
+        {
+          "type": "spelling",
+          "audio": "hol-kandela",
+          "prompt": {
+            "en": "Type the Papiamentu for “Candle”.",
+            "nl": "Typ het Papiaments voor “Kaars”.",
+            "es": "Escribe en papiamentu “Vela”."
+          },
+          "answer": "Kandela"
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-tarheta-di-pasku",
+          "prompt": {
+            "en": "Which phrase means “Christmas card”?",
+            "nl": "Welke zin betekent “Kerstkaart”?",
+            "es": "¿Qué frase significa “Tarjeta de Navidad”?"
+          },
+          "options": ["Tarheta di Pasku", "Strea di Pasku", "Bon Aña"],
+          "answer": "Tarheta di Pasku"
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-ham-di-pasku",
+          "prompt": {
+            "en": "Which phrase means “Christmas ham”?",
+            "nl": "Welke zin betekent “Kerstham”?",
+            "es": "¿Qué frase significa “Jamón de Navidad”?"
+          },
+          "options": ["Ham di Pasku", "Bolo pretu", "Regalo"],
+          "answer": "Ham di Pasku"
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-ponche-krema",
+          "prompt": {
+            "en": "Which phrase means “Creamy rum punch”?",
+            "nl": "Welke zin betekent “Romige punch met rum”?",
+            "es": "¿Qué frase significa “Ponche cremoso con ron”?"
+          },
+          "options": ["Ponche krema", "Pagara", "Kandela"],
+          "answer": "Ponche krema"
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-bolo-pretu",
+          "prompt": {
+            "en": "Which phrase means “Dark holiday cake”?",
+            "nl": "Welke zin betekent “Donkere feestcake”?",
+            "es": "¿Qué frase significa “Torta oscura de fiesta”?"
+          },
+          "options": ["Bolo pretu", "Palu di Pasku", "Felis Pasku"],
+          "answer": "Bolo pretu"
+        },
+        {
+          "type": "spelling",
+          "audio": "hol-ferf-kas",
+          "prompt": {
+            "en": "Type the Papiamentu for “Paint the house for the holidays”.",
+            "nl": "Typ het Papiaments voor “Het huis verven voor de feestdagen”.",
+            "es": "Escribe en papiamentu “Pintar la casa para las fiestas”."
+          },
+          "answer": "Fèrf kas",
+          "explanation": {
+            "en": "Before the holidays, many families paint the house. That is fèrf kas.",
+            "nl": "Voor de feestdagen schilderen veel families het huis. Dat heet fèrf kas.",
+            "es": "Antes de las fiestas, muchas familias pintan la casa. Eso es fèrf kas."
+          }
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-tambu",
+          "prompt": {
+            "en": "Which word means “Traditional drum music”?",
+            "nl": "Welk woord betekent “Traditionele trommelmuziek”?",
+            "es": "¿Qué palabra significa “Música tradicional de tambor”?"
+          },
+          "options": ["Tambú", "Pagara", "Regalo"],
+          "answer": "Tambú"
+        },
+        {
+          "type": "order",
+          "audio": "hol-bon-pasku-felis-ana",
+          "prompt": {
+            "en": "Form the greeting: “Merry Christmas and a happy New Year!”",
+            "nl": "Maak de wens: “Fijne kerst en een gelukkig nieuwjaar!”",
+            "es": "Forma el deseo: “¡Feliz Navidad y un feliz Año Nuevo!”"
+          },
+          "options": ["Bon", "Pasku", "i", "un", "felis", "Aña", "Nobo!"],
+          "answer": "Bon Pasku i un felis Aña Nobo!"
+        },
+        {
+          "type": "spelling",
+          "audio": "hol-felis-pasku",
+          "prompt": {
+            "en": "Type the Papiamentu for “Happy Christmas”.",
+            "nl": "Typ het Papiaments voor “Vrolijk kerstfeest”.",
+            "es": "Escribe en papiamentu “Felices Pascuas”."
+          },
+          "answer": "Felis Pasku"
+        },
+        {
+          "type": "multiple-choice",
+          "audio": "hol-bon-ana",
+          "prompt": {
+            "en": "Which phrase means “A prosperous new year”?",
+            "nl": "Welke zin betekent “Een voorspoedig nieuwjaar”?",
+            "es": "¿Qué frase significa “Un próspero año nuevo”?"
+          },
+          "options": ["Bon Aña", "Aña Bieu", "Kantika di Pasku"],
+          "answer": "Bon Aña"
+        },
+        {
+          "type": "spelling",
+          "audio": "hol-ana-nobo",
+          "prompt": {
+            "en": "Type the Papiamentu for “New Year”.",
+            "nl": "Typ het Papiaments voor “Nieuwjaar”.",
+            "es": "Escribe en papiamentu “Año Nuevo”."
+          },
+          "answer": "Aña Nobo"
+        }
+      ]
+    }
+  ]
+}

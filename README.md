@@ -27,24 +27,24 @@ There is no Mac in this setup. GitHub builds the iOS app when you ask it to.
 1. Open the repository on GitHub and choose Actions.
 2. Choose **iOS TestFlight** in the left column.
 3. Choose **Run workflow**. Leave the branch as the one you want to ship.
-4. The build number box can stay empty. Empty uses the number already in Xcode, which is **16** for this release. Type a higher whole number only when Apple says that build was already uploaded.
+4. The build number box can stay empty. Empty uses the number already in Xcode, which is **17** for this release. Type a higher whole number only when Apple says that build was already uploaded.
 5. Run it.
 
 The workflow builds the web app, syncs the iOS project, archives it without signing, signs the IPA with Apple's cloud-managed App Store distribution, and uploads that build to TestFlight. It does not submit the app for App Store review. A fresh runner does not create an Apple Development certificate.
 
 It uses the GitHub-hosted `macos-15` runner. The `macos-26` label never started a machine on this account, and `macos-latest` points at that same image, so neither is used. `macos-15` opens Xcode 16.4 by default, and App Store Connect rejects that older SDK. The workflow switches to the newest Xcode 26 installed on the image before it archives. The iOS deployment target stays **15.0**, which is the oldest target Xcode 26 accepts.
 
-Signing uses the App Store Connect API key already stored as these four repository secrets, and no others: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64` (the `.p8` file as one line of base64), and `APPLE_TEAM_ID`. The key needs the Admin role so the export step can use cloud-managed distribution signing. The bundle id is `com.papiamentolearn.app`. The marketing version is **1.0.3**. Purchases use StoreKit and RevenueCat. The old `com.apple.developer.in-app-purchase` entitlements key is not used, because automatic signing cannot put that key in a profile.
+Signing uses the App Store Connect API key already stored as these four repository secrets, and no others: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64` (the `.p8` file as one line of base64), and `APPLE_TEAM_ID`. The key needs the Admin role so the export step can use cloud-managed distribution signing. The bundle id is `com.papiamentolearn.app`. The marketing version is **1.0.4**. Purchases use StoreKit and RevenueCat. The old `com.apple.developer.in-app-purchase` entitlements key is not used, because automatic signing cannot put that key in a profile.
 
 This app uses Swift packages, so the workflow does not install CocoaPods.
 
 ## Versions for this release
 
-- iOS marketing version **1.0.3**, build **16**
-- Android `versionName` **1.0.3**, `versionCode` **8**
-- npm package version **1.0.3**
+- iOS marketing version **1.0.4**, build **17**
+- Android `versionName` **1.0.4**, `versionCode` **9**
+- npm package version **1.0.4**
 
-Android `versionCode` **8** is the next Play upload after **7**. The public `versionName` is **1.0.3**, matching iOS. The Play listing icon is `store/google-play-icon-512.png`, the same ABC mark as the launcher. Nothing here was submitted to the stores.
+Android `versionCode` **9** is the next Play upload after **8**. The public `versionName` is **1.0.4**, matching iOS. The Play listing icon is `store/google-play-icon-512.png`, the same ABC mark as the launcher. Nothing here was submitted to the stores.
 
 ## Update lessons and the phrase of the week
 
@@ -123,4 +123,42 @@ Question types the app already knows how to show:
     }
   ]
 }
+```
+
+## Seasonal lessons
+
+Christmas and New Year, and later pop-up lessons, live in one text file:
+
+`content/seasonal.json`
+
+The app already contains a copy, so the phone works with no network. On launch it also asks the website for the same file:
+
+`https://biohackfrequencies.github.io/Abc-Island-Lingo/seasonal.json`
+
+That address is `docs/seasonal.json` on the `gh-pages` branch. The file is words and lesson questions only. The app does not download or run code from it.
+
+The highlighted card shows from `showFrom` through `showUntil`, written as month-day so the same dates return every year. `12-01` through `01-10` covers 1 December to 10 January. After that window, a lesson with `"keepReachable": true` stays in the lesson list without the banner. To bring the banner back, change those two dates in the website file. Add `?holiday=1` to the address to preview the banner outside the window.
+
+A lesson id starts with `season-`. A phrase id uses lowercase letters, numbers, and hyphens. Set `"premium": false` for a lesson everyone can open. The holiday lesson is free.
+
+Question types are the same as in `content/remote.json`. Add `"audio"` when the question practices one phrase. The value is that phrase’s id, not a web address.
+
+To publish a change, copy `content/seasonal.json` to `docs/seasonal.json` on `gh-pages` and commit it there. Until that file is on the website, the app keeps the copy that shipped inside it.
+
+## Phrase audio
+
+A play button shows on a lesson question and on a flashcard when an MP3 exists for that phrase. The file name is the phrase id:
+
+`https://biohackfrequencies.github.io/Abc-Island-Lingo/audio/bas-1.mp3`
+
+On the website that path is `docs/audio/bas-1.mp3` in the `gh-pages` branch. A file in `public/audio/` with the same name is used first and still plays offline. If neither file is there, or the phone is offline and there is no local file, the button stays hidden.
+
+The lines to record are in `docs/audio-recording-script.csv`. One row is one file. The printable one-take script, in that same order and in batches of 50, is `docs/audio-reading-script.md` and `docs/audio-reading-script.pdf`. Say the Papiamentu column. The English column is the meaning, not something to read aloud. Record a person. Do not use a text-to-speech voice. Papiamentu is not supported by commercial voices, and Meta MMS is not licensed for this app.
+
+`tools/split_phrase_recording.py` cuts one long take on the pauses and names each MP3 with the CSV id. The report says when the count does not match.
+
+Regenerate the CSV, the reading script, and the PDF after vocabulary changes:
+
+```bash
+npx tsx scripts/export-audio-script.ts
 ```

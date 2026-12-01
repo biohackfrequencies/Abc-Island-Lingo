@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { getRemoteLesson } from '../content/remote';
+import { getSeasonalLesson } from '../content/seasonal';
 import { lessons } from '../data/lessons';
 import type { Language } from '../types';
 import { removeMistake, upsertMistake, type NewMistake, type StoredMistake } from '../lib/mistakes';
@@ -72,8 +73,12 @@ export const useStore = create<AppState>()(
                     return applyLessonCompletion(state, id, isLessonLocked(config.unit, state.isPremium), localDateString());
                 }
                 const remote = getRemoteLesson(id);
-                if (!remote) return state;
-                return applyLessonCompletion(state, id, remote.premium && !state.isPremium, localDateString());
+                if (remote) {
+                    return applyLessonCompletion(state, id, remote.premium && !state.isPremium, localDateString());
+                }
+                const seasonal = getSeasonalLesson(id);
+                if (!seasonal) return state;
+                return applyLessonCompletion(state, id, seasonal.premium && !state.isPremium, localDateString());
             }),
             resetProgress: () => set((state) => ({
                 language: null,
