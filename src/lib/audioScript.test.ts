@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { getBundledSeasonalContent, isPhraseId } from '../content/seasonal.ts';
 import { vocabulary } from '../data/vocabulary.ts';
-import { recordingCsv, recordingRows } from './audioScript.ts';
+import { recordingCsv, readingScriptMarkdown, recordingRows } from './audioScript.ts';
 
 test('the recording script lists every course phrase and every holiday phrase', () => {
     const rows = recordingRows();
@@ -27,4 +27,19 @@ test('the recording script lists every course phrase and every holiday phrase', 
     const file = readFileSync(new URL('../../docs/audio-recording-script.csv', import.meta.url), 'utf8');
     assert.equal(file, recordingCsv(rows));
     assert.ok(rows.length >= vocabulary.length + 15);
+
+    const script = readFileSync(new URL('../../docs/audio-reading-script.md', import.meta.url), 'utf8');
+    assert.equal(script, readingScriptMarkdown(rows));
+    const numbered = [...script.matchAll(/^(\d+)\. \*\*(.+)\*\*$/gm)];
+    assert.equal(numbered.length, rows.length);
+    assert.equal(numbered[0][1], '1');
+    assert.equal(numbered[0][2], rows[0].papiamentu);
+    assert.equal(numbered[49][1], '50');
+    assert.equal(numbered[50][1], '51');
+    assert.match(script, /## Batch 2 of \d+ — 51 to /);
+    assert.equal(numbered[rows.length - 1][1], String(rows.length));
+    assert.equal(numbered[rows.length - 1][2], rows[rows.length - 1].papiamentu);
+    rows.forEach((row, index) => {
+        assert.ok(script.includes(`\`${row.id}\` · ${row.english} · optional: Number ${index + 1}`), row.id);
+    });
 });

@@ -153,9 +153,11 @@ A play button shows on a lesson question and on a flashcard when an MP3 exists f
 
 On the website that path is `docs/audio/bas-1.mp3` in the `gh-pages` branch. A file in `public/audio/` with the same name is used first and still plays offline. If neither file is there, or the phone is offline and there is no local file, the button stays hidden.
 
-The lines to record are in `docs/audio-recording-script.csv`. One row is one file. Say the Papiamentu column. The English column is the meaning, not something to read aloud. Record a person. Do not use a text-to-speech voice. Papiamentu is not supported by commercial voices, and Meta MMS is not licensed for this app.
+The lines to record are in `docs/audio-recording-script.csv`. One row is one file. The printable one-take script, in that same order and in batches of 50, is `docs/audio-reading-script.md` and `docs/audio-reading-script.pdf`. Say the Papiamentu column. The English column is the meaning, not something to read aloud. Record a person. Do not use a text-to-speech voice. Papiamentu is not supported by commercial voices, and Meta MMS is not licensed for this app.
 
-Regenerate the CSV after vocabulary changes:
+`tools/split_phrase_recording.py` cuts one long take on the pauses and names each MP3 with the CSV id. The report says when the count does not match.
+
+Regenerate the CSV, the reading script, and the PDF after vocabulary changes:
 
 ```bash
 npx tsx scripts/export-audio-script.ts

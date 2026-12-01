@@ -10,7 +10,18 @@
 
 Holiday lines are at the bottom. Their ids start with `hol-`.
 
-Record a person. Commercial text-to-speech does not support Papiamentu, and Meta MMS is not licensed for this app, so do not generate the files with a voice model.
+Record a person, in one take, from `docs/audio-reading-script.md` (the same list is also `docs/audio-reading-script.pdf`). Commercial text-to-speech does not support Papiamentu, and Meta MMS is not licensed for this app, so do not generate the files with a voice model.
+
+The printed script is numbered in this CSV’s order and split into batches of 50. Say the Papiamentu line, then pause for about a second. The number is optional. If you say it, keep it in the same breath as the phrase.
+
+Cut the take into one MP3 per id:
+
+```bash
+python3 -m pip install -r tools/requirements.txt
+python3 tools/split_phrase_recording.py take.wav --out build/phrase-audio
+```
+
+The report says whether the piece count matches the CSV. A mismatch is saved as `unmatched-001.mp3` and is not given a phrase id. Add `--dry-run` to count the pauses without writing the audio.
 
 Put the finished files on the website as `docs/audio/<id>.mp3` on the `gh-pages` branch. The app loads:
 
