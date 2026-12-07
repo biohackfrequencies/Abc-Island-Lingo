@@ -38,6 +38,18 @@ Signing uses the App Store Connect API key already stored as these four reposito
 
 This app uses Swift packages, so the workflow does not install CocoaPods.
 
+## Submit iOS 1.0.4 for App Review
+
+**iOS App Store submit 1.0.4** is a separate manual workflow. It does not build or upload a binary. GitHub only offers **Run workflow** after this file is on the default branch, `main`, so the pull request that adds it has to be merged first. Merging does not submit the app.
+
+1. Open the repository on GitHub and choose Actions.
+2. Choose **iOS App Store submit 1.0.4**.
+3. Choose **Run workflow** on `main`.
+4. Leave mode as **status** and type anything in the confirmation box to read the version, the build processing state, and the iPhone 6.9" screenshot sets. That changes nothing.
+5. To submit, set mode to **submit** and type `submit-1.0.4` in the confirmation box.
+
+A submit run creates App Store version 1.0.4 when no editable 1.0.4 exists, sets What's New for English (U.S.), Dutch, and Spanish (Mexico), attaches build 17 after Apple finishes processing it, replaces the iPhone 6.9" screenshots in those three languages with the six images under `app-store/ios/1.0.4/screenshots`, and sends that version to App Review. It does not change price, availability, or in-app purchases.
+
 ## Versions for this release
 
 - iOS marketing version **1.0.4**, build **17**
