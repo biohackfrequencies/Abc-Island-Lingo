@@ -222,9 +222,66 @@ class SubmitRulesTest(unittest.TestCase):
         self.assertEqual(result, {"data": []})
         self.assertEqual(len(calls), 2)
         self.assertNotIn("limit=", calls[1])
-        source = (ROOT / "scripts/asc_submit_ios.py").read_text(encoding="utf-8")
-        load_group = source.split("def load_group", 1)[1].split("def list_placements", 1)[0]
-        self.assertNotIn('"limit"', load_group)
+        self.assertNotIn("fields", calls[1])
+        self.assertTrue(calls[1].endswith("/v1/appAssetLibraryRefData"))
+
+    def test_unusable_asset_library_uses_classic_screenshots(self) -> None:
+        def send(method, url, headers, body, timeout):
+            del method, headers, body, timeout
+            if "appAssetLibraryRefData" in url:
+                payload = json.dumps(
+                    {
+                        "errors": [
+                            {
+                                "status": "400",
+                                "code": "PARAMETER_ERROR.ILLEGAL",
+                                "detail": "The parameter 'limit' can not be used with this request",
+                            }
+                        ]
+                    }
+                ).encode()
+                return 400, {}, payload
+            return 200, {}, b'{"data":null}'
+
+        client = asc.Client(lambda: "token", allow_mutation=False, send=send)
+        group_id, reason = asc.load_group(client)
+        self.assertIsNone(group_id)
+        self.assertIn("unusable", reason)
+        self.assertEqual(asc.screenshot_systems(False, 0, True, 3), ["classic"])
+        self.assertEqual(asc.CLASSIC_DISPLAY, "APP_IPHONE_67")
+
+    def test_existing_prepare_version_is_reused(self) -> None:
+        calls: list[str] = []
+
+        def send(method, url, headers, body, timeout):
+            del headers, body, timeout
+            calls.append(method)
+            if method != "GET":
+                return 500, {}, b'{"errors":[{"status":"500","detail":"must reuse 1.0.4"}]}'
+            payload = {
+                "data": [
+                    {
+                        "type": "appStoreVersions",
+                        "id": "59a5f305-3f99-4215-a3a8-110cf4074806",
+                        "attributes": {
+                            "versionString": "1.0.4",
+                            "appStoreState": "PREPARE_FOR_SUBMISSION",
+                            "platform": "IOS",
+                            "releaseType": "MANUAL",
+                            "copyright": "set",
+                            "createdDate": "2026-12-07T22:49:55Z",
+                        },
+                    }
+                ]
+            }
+            return 200, {}, json.dumps(payload).encode()
+
+        client = asc.Client(lambda: "token", allow_mutation=True, send=send)
+        target, _versions, created = asc.ensure_version(client)
+        self.assertFalse(created)
+        self.assertEqual(target["id"], "59a5f305-3f99-4215-a3a8-110cf4074806")
+        self.assertEqual(target["state"], "PREPARE_FOR_SUBMISSION")
+        self.assertEqual(calls, ["GET"])
 
     def test_status_mode_cannot_post(self) -> None:
         calls: list[str] = []

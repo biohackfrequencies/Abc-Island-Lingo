@@ -619,10 +619,10 @@ class Client:
         try:
             return self._get(path, query)
         except AscError as exc:
-            if query and "limit" in query and limit_not_allowed(exc):
-                reduced = {key: value for key, value in query.items() if key != "limit"}
-                print(f"App Store Connect rejected limit on {path}; retrying without it.")
-                return self._get(path, reduced or None)
+            reduced = query_without_limit_and_fields(query)
+            if limit_not_allowed(exc) and reduced != query:
+                print(f"App Store Connect rejected limit on {path}; retrying without limit or fields.")
+                return self._get(path, reduced)
             raise
 
     def _get(self, path: str, query: dict[str, str] | None) -> dict[str, Any]:
@@ -684,9 +684,22 @@ def limit_not_allowed(exc: AscError) -> bool:
         return False
     for error in exc.errors:
         text = f"{error.get('code') or ''} {error.get('detail') or ''}".lower()
-        if "limit" in text:
+        if "limit" in text and "not" in text and "allowed" in text:
+            return True
+        if "parameter 'limit'" in text or 'parameter "limit"' in text:
             return True
     return False
+
+
+def query_without_limit_and_fields(query: dict[str, str] | None) -> dict[str, str] | None:
+    if not query:
+        return None
+    reduced = {
+        key: value
+        for key, value in query.items()
+        if key != "limit" and key != "fields" and not key.startswith("fields[")
+    }
+    return reduced or None
 
 
 def attribute(resource: dict[str, Any], name: str, default: Any = None) -> Any:
@@ -1015,8 +1028,8 @@ def asset_library_id(client: Client) -> str | None:
     try:
         payload = client.get(f"/v1/apps/{APP_ID}/assetLibrary")
     except AscError as exc:
-        if exc.status in {403, 404}:
-            print("Asset library is not available to this API key.")
+        if exc.status in {400, 403, 404}:
+            print(f"Asset library is not available ({exc.status}).")
             return None
         raise
     library = payload.get("data") or {}
@@ -1034,19 +1047,17 @@ def load_group(client: Client) -> tuple[str | None, str]:
             {"fields[appAssetLibraryRefData]": "imageSpecs,placementProfileGroups,placementTypes"},
         )
     except AscError as exc:
-        if exc.status == 400:
-            try:
-                payload = client.get("/v1/appAssetLibraryRefData")
-            except AscError as second:
-                if second.status in {403, 404}:
-                    return None, "asset library reference data is not available"
-                raise
-        elif exc.status in {403, 404}:
-            return None, "asset library reference data is not available"
-        else:
-            raise
+        if exc.status not in {400, 403, 404}:
+            return None, f"asset library reference data is unusable ({exc})"
+        try:
+            payload = client.get("/v1/appAssetLibraryRefData")
+        except AscError as second:
+            return None, f"asset library reference data is unusable ({second})"
     group_id, reason = resolve_iphone_69_group(payload)
-    print(f"iPhone 6.9\" placement group: {group_id or 'unresolved'} ({reason}).")
+    if not group_id:
+        print(f"iPhone 6.9\" placement group was not resolved ({reason}).")
+        return None, reason
+    print(f"iPhone 6.9\" placement group: {group_id} ({reason}).")
     return group_id, reason
 
 
@@ -1439,19 +1450,31 @@ def replace_classic_set(
     print(f"Replaced {localization['locale']} classic {CLASSIC_DISPLAY} screenshots.")
 
 
+def resolve_asset_library(client: Client) -> tuple[str | None, str | None]:
+    """Return the asset library id and 6.9\" group, or neither when that API cannot be used."""
+    try:
+        library_id = asset_library_id(client)
+    except AscError as exc:
+        print(f"Asset library is unusable ({exc}). Using classic {CLASSIC_DISPLAY} screenshots.")
+        return None, None
+    if not library_id:
+        print(f"Asset library is unavailable. Using classic {CLASSIC_DISPLAY} screenshots.")
+        return None, None
+    group_id, reason = load_group(client)
+    if not group_id:
+        print(f"Asset library screenshots will not be used ({reason}). Using classic {CLASSIC_DISPLAY} screenshots.")
+        return None, None
+    return library_id, group_id
+
+
 def replace_screenshots(client: Client, locales: list[dict[str, Any]], shots_by_locale: dict[str, list[dict[str, Any]]]) -> None:
     by_locale = {item["locale"]: item for item in locales}
-    library_id = asset_library_id(client)
-    group_id = None
-    if library_id:
-        group_id, _reason = load_group(client)
-        if not group_id:
-            library_id = None
+    library_id, group_id = resolve_asset_library(client)
     for locale, _folder in LOCALES:
         localization = by_locale[locale]
         shots = shots_by_locale[locale]
         asset_api, placements = (
-            list_placements(client, localization["id"], group_id, strict=True)
+            list_placements(client, localization["id"], group_id, strict=False)
             if library_id and group_id
             else (False, [])
         )
