@@ -3,13 +3,17 @@ import { useLocation, useParams, useNavigate } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import { toPlayableLesson } from '../content/remote';
 import { useRemoteContent } from '../content/useRemoteContent';
+import { toPlayableSeasonalLesson } from '../content/seasonal';
+import { useSeasonalContent } from '../content/useSeasonalContent';
 import { lessons } from '../data/lessons';
 import { messages } from '../i18n/messages';
 import { isLessonLocked } from '../lib/progress';
 import { useStore } from '../store/useStore';
 import type { Language, Question } from '../types';
+import { phraseIdForQuestion } from '../lib/phraseAudio';
 import { answerFeedback, generateLesson, matchKey, questionForPractice } from '../utils/lessonGenerator';
 import { PaywallCard } from './PaywallCard';
+import { PhraseAudioButton } from './PhraseAudioButton';
 
 interface PlacedWord {
     word: string;
@@ -107,18 +111,23 @@ export const LessonPlayer: React.FC = () => {
     const copy = messages[currentLang];
     const remote = useRemoteContent();
     const remoteLesson = remote.lessons.find((lesson) => lesson.id === lessonId) ?? null;
+    const seasonal = useSeasonalContent();
+    const seasonalLesson = seasonal.lessons.find((lesson) => lesson.id === lessonId) ?? null;
 
     const lessonConfig = lessons.find(l => l.id === lessonId);
-    const locked = !isReview && (remoteLesson
-        ? remoteLesson.premium && !isPremium
-        : !!lessonConfig && isLessonLocked(lessonConfig.unit, isPremium));
+    const locked = !isReview && (seasonalLesson
+        ? seasonalLesson.premium && !isPremium
+        : remoteLesson
+            ? remoteLesson.premium && !isPremium
+            : !!lessonConfig && isLessonLocked(lessonConfig.unit, isPremium));
 
     const lesson = useMemo(() => {
         if (isReview || locked) return null;
+        if (seasonalLesson) return toPlayableSeasonalLesson(seasonalLesson);
         if (remoteLesson) return toPlayableLesson(remoteLesson);
         if (!lessonConfig) return null;
         return generateLesson(lessonConfig, currentLang);
-    }, [currentLang, isReview, lessonConfig, locked, remoteLesson]);
+    }, [currentLang, isReview, lessonConfig, locked, remoteLesson, seasonalLesson]);
 
     const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -145,10 +154,10 @@ export const LessonPlayer: React.FC = () => {
             ? reviewQueue
             : (lesson?.questions ?? []);
 
-    const lessonTitle = isReview ? copy.reviewTitle : (remoteLesson?.title ?? lessonConfig?.title ?? copy.lessonMissing);
+    const lessonTitle = isReview ? copy.reviewTitle : (seasonalLesson?.title ?? remoteLesson?.title ?? lessonConfig?.title ?? copy.lessonMissing);
     if (isReview && !reviewItems) return <div className="h-[100dvh] bg-slate-900" />;
     if (isReview && questions.length === 0) return <LessonMessage title={copy.reviewEmptyTitle} body={copy.reviewEmptyBody} />;
-    if (!isReview && !remoteLesson && !lessonConfig) return <LessonMessage title={copy.lessonMissing} />;
+    if (!isReview && !seasonalLesson && !remoteLesson && !lessonConfig) return <LessonMessage title={copy.lessonMissing} />;
     if (locked) return <LockedLesson title={lessonTitle} />;
     if (!isReview && questions.length === 0) return <LessonMessage title={lessonTitle} body={copy.lessonEmpty} />;
 
@@ -308,6 +317,7 @@ export const LessonPlayer: React.FC = () => {
                     {currentQuestion.pronunciation && (
                         <p className="text-gray-400 text-sm md:text-xl font-mono tracking-wide">[{currentQuestion.pronunciation}]</p>
                     )}
+                    <PhraseAudioButton phraseId={phraseIdForQuestion(currentQuestion)} className="mt-2" />
                 </div>
 
                 {/* Question Types Logic */}

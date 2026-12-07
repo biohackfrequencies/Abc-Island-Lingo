@@ -25,5 +25,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src", "content/remote.json"]
+  "include": ["src", "content/remote.json", "content/seasonal.json"]
 }

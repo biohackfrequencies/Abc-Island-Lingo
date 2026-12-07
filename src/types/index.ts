@@ -36,7 +36,8 @@ export interface Question {
     options?: string[] | Record<Language, string[]>; // Context-aware options
     correctAnswer: LocalizedAnswer;
     explanation?: LocalizedContent; // Explanation shown after answer
-    audio?: string; // Path to audio file
+    /** Stable phrase id. The player looks for /audio/<id>.mp3, then the website copy. */
+    audio?: string;
     image?: string; // URL to image
     /** Big pictogram for true/false when no photograph or drawing is available. */
     emoji?: string;
