@@ -7,7 +7,7 @@ import { useStore } from '../store/useStore';
 export const PhraseAudioButton: React.FC<{ phraseId?: string; className?: string }> = ({ phraseId, className }) => {
     const language = useStore((state) => state.language) ?? 'en';
     const [resolved, setResolved] = useState<{ id: string; url: string | null } | null>(null);
-    const url = resolved?.id === phraseId ? resolved.url : null;
+    const url = resolved && resolved.id === phraseId ? resolved.url : null;
 
     useEffect(() => {
         if (!phraseId) return;
