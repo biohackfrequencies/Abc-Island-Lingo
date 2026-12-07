@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import base64
+import json
 import subprocess
 import sys
 import tempfile
@@ -191,6 +192,39 @@ class SubmitRulesTest(unittest.TestCase):
         with self.assertRaises(asc.Stop):
             asc.assert_public_url("https://example.com/upload", upload=True)
         asc.assert_public_url("https://store-030.blobstore.apple.com/assets/part", upload=True)
+
+    def test_illegal_limit_is_retried_without_it(self) -> None:
+        calls: list[str] = []
+
+        def send(method, url, headers, body, timeout):
+            del method, headers, body, timeout
+            calls.append(url)
+            if "limit=" in url:
+                payload = json.dumps(
+                    {
+                        "errors": [
+                            {
+                                "status": "400",
+                                "code": "PARAMETER_ERROR.ILLEGAL",
+                                "detail": "The parameter 'limit' can not be used with this request",
+                            }
+                        ]
+                    }
+                ).encode()
+                return 400, {}, payload
+            return 200, {}, b'{"data":[]}'
+
+        client = asc.Client(lambda: "token", allow_mutation=False, send=send)
+        result = client.get(
+            "/v1/appAssetLibraryRefData",
+            {"limit": "5", "fields[appAssetLibraryRefData]": "imageSpecs"},
+        )
+        self.assertEqual(result, {"data": []})
+        self.assertEqual(len(calls), 2)
+        self.assertNotIn("limit=", calls[1])
+        source = (ROOT / "scripts/asc_submit_ios.py").read_text(encoding="utf-8")
+        load_group = source.split("def load_group", 1)[1].split("def list_placements", 1)[0]
+        self.assertNotIn('"limit"', load_group)
 
     def test_status_mode_cannot_post(self) -> None:
         calls: list[str] = []

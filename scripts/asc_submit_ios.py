@@ -616,6 +616,16 @@ class Client:
         return decoded if isinstance(decoded, dict) else {}
 
     def get(self, path: str, query: dict[str, str] | None = None) -> dict[str, Any]:
+        try:
+            return self._get(path, query)
+        except AscError as exc:
+            if query and "limit" in query and limit_not_allowed(exc):
+                reduced = {key: value for key, value in query.items() if key != "limit"}
+                print(f"App Store Connect rejected limit on {path}; retrying without it.")
+                return self._get(path, reduced or None)
+            raise
+
+    def _get(self, path: str, query: dict[str, str] | None) -> dict[str, Any]:
         url = f"https://{API_HOST}{path}"
         if query:
             if query.get("filter[app]") not in (None, APP_ID):
@@ -667,6 +677,16 @@ class Client:
             break
         if status < 200 or status >= 300:
             die(f"Screenshot upload to {host} failed with HTTP {status}.")
+
+
+def limit_not_allowed(exc: AscError) -> bool:
+    if exc.status != 400:
+        return False
+    for error in exc.errors:
+        text = f"{error.get('code') or ''} {error.get('detail') or ''}".lower()
+        if "limit" in text:
+            return True
+    return False
 
 
 def attribute(resource: dict[str, Any], name: str, default: Any = None) -> Any:
@@ -1011,15 +1031,12 @@ def load_group(client: Client) -> tuple[str | None, str]:
     try:
         payload = client.get(
             "/v1/appAssetLibraryRefData",
-            {
-                "fields[appAssetLibraryRefData]": "imageSpecs,placementProfileGroups,placementTypes",
-                "limit": "5",
-            },
+            {"fields[appAssetLibraryRefData]": "imageSpecs,placementProfileGroups,placementTypes"},
         )
     except AscError as exc:
         if exc.status == 400:
             try:
-                payload = client.get("/v1/appAssetLibraryRefData", {"limit": "5"})
+                payload = client.get("/v1/appAssetLibraryRefData")
             except AscError as second:
                 if second.status in {403, 404}:
                     return None, "asset library reference data is not available"
