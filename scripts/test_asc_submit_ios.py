@@ -71,6 +71,11 @@ class SubmitRulesTest(unittest.TestCase):
         self.assertFalse(asc.mutation_allowed("submit", "submit-1.0.3"))
         self.assertFalse(asc.mutation_allowed("submit", "Submit-1.0.4"))
         self.assertFalse(asc.mutation_allowed("submit", ""))
+        self.assertTrue(asc.mutation_allowed("release", "release-1.0.4"))
+        self.assertTrue(asc.mutation_allowed("release", " release-1.0.4 "))
+        self.assertFalse(asc.mutation_allowed("release", "submit-1.0.4"))
+        self.assertFalse(asc.mutation_allowed("submit", "release-1.0.4"))
+        self.assertFalse(asc.mutation_allowed("status", "release-1.0.4"))
 
     def test_only_editable_versions_are_reused(self) -> None:
         for state in ("PREPARE_FOR_SUBMISSION", "REJECTED", "METADATA_REJECTED", "DEVELOPER_REJECTED", "INVALID_BINARY"):
@@ -283,6 +288,68 @@ class SubmitRulesTest(unittest.TestCase):
         self.assertEqual(target["state"], "PREPARE_FOR_SUBMISSION")
         self.assertEqual(calls, ["GET"])
 
+    def _release_client(self, state: str, version_id: str | None = None):
+        posts: list[tuple[str, bytes | None]] = []
+
+        def send(method, url, headers, body, timeout):
+            del headers, timeout
+            if method == "POST":
+                posts.append((url, body))
+                return 201, {}, b'{"data":{"type":"appStoreVersionReleaseRequests","id":"rel-1"}}'
+            if url.endswith(f"/v1/apps/{asc.APP_ID}"):
+                payload = {
+                    "data": {
+                        "id": asc.APP_ID,
+                        "type": "apps",
+                        "attributes": {"bundleId": asc.BUNDLE_ID, "name": "ABC Island Lingo: Papiamento"},
+                    }
+                }
+                return 200, {}, json.dumps(payload).encode()
+            payload = {
+                "data": [
+                    {
+                        "type": "appStoreVersions",
+                        "id": version_id or asc.VERSION_ID,
+                        "attributes": {
+                            "versionString": "1.0.4",
+                            "appStoreState": state,
+                            "platform": "IOS",
+                        },
+                    }
+                ]
+            }
+            return 200, {}, json.dumps(payload).encode()
+
+        return asc.Client(lambda: "token", allow_mutation=True, send=send), posts
+
+    def test_release_posts_only_the_approved_version(self) -> None:
+        client, posts = self._release_client("PENDING_DEVELOPER_RELEASE")
+        asc.release_version(client)
+        self.assertEqual(len(posts), 1)
+        url, body = posts[0]
+        self.assertTrue(url.endswith("/v1/appStoreVersionReleaseRequests"))
+        parsed = json.loads(body or b"{}")
+        self.assertEqual(
+            parsed["data"]["relationships"]["appStoreVersion"]["data"]["id"],
+            asc.VERSION_ID,
+        )
+        self.assertEqual(set(parsed["data"]), {"type", "relationships"})
+
+    def test_release_refuses_any_other_state_or_version(self) -> None:
+        client, posts = self._release_client("PREPARE_FOR_SUBMISSION")
+        with self.assertRaises(asc.Stop):
+            asc.release_version(client)
+        self.assertEqual(posts, [])
+        client, posts = self._release_client("PENDING_DEVELOPER_RELEASE", "someone-else")
+        with self.assertRaises(asc.Stop):
+            asc.release_version(client)
+        self.assertEqual(posts, [])
+
+    def test_release_does_not_repeat_a_release_already_underway(self) -> None:
+        client, posts = self._release_client("PROCESSING_FOR_APP_STORE")
+        asc.release_version(client)
+        self.assertEqual(posts, [])
+
     def test_status_mode_cannot_post(self) -> None:
         calls: list[str] = []
 
@@ -362,12 +429,20 @@ class SubmitRulesTest(unittest.TestCase):
         self.assertNotIn("\n  push:", workflow)
         self.assertNotIn("pull_request:", workflow)
         self.assertIn("submit-1.0.4", workflow)
+        self.assertIn("release-1.0.4", workflow)
+        self.assertIn("\n          - release", workflow)
         self.assertNotIn("6760415383", workflow)
         self.assertNotIn("6752577584", workflow)
         upload = (ROOT / ".github/workflows/ios-testflight.yml").read_text(encoding="utf-8")
         self.assertIn("Nothing in this file submits", upload)
         script = (ROOT / "scripts/asc_submit_ios.py").read_text(encoding="utf-8")
-        for banned in ("inAppPurchases", "appPrices", "territoryAvailabilities", "subscriptionGroups"):
+        for banned in (
+            "inAppPurchases",
+            "appPrices",
+            "territoryAvailabilities",
+            "subscriptionGroups",
+            "appStoreVersionPhasedRelease",
+        ):
             self.assertNotIn(banned, script)
         for forbidden in asc.FORBIDDEN_APP_IDS:
             self.assertIn(forbidden, script)
