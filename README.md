@@ -50,6 +50,8 @@ This app uses Swift packages, so the workflow does not install CocoaPods.
 
 A submit run creates App Store version 1.0.4 when no editable 1.0.4 exists, sets What's New for English (U.S.), Dutch, and Spanish (Mexico), attaches build 17 after Apple finishes processing it, replaces the iPhone 6.9" screenshots in those three languages with the six images under `app-store/ios/1.0.4/screenshots`, and sends that version to App Review. It does not change price, availability, or in-app purchases.
 
+To publish an approved build that Apple is holding for the developer, set mode to **release** and type `release-1.0.4`. That releases only iOS version 1.0.4, and only while its state is Pending Developer Release.
+
 ## Versions for this release
 
 - iOS marketing version **1.0.4**, build **17**

@@ -3,7 +3,9 @@
 
 Talks only to app 6757818698 (bundle id com.papiamentolearn.app). A status
 run reads the version, build, and screenshot sets. A submit run is refused
-unless the confirmation value is exactly submit-1.0.4.
+unless the confirmation value is exactly submit-1.0.4. A release run is refused
+unless the confirmation value is exactly release-1.0.4, and it only releases
+the approved iOS 1.0.4 version while Apple is waiting for the developer.
 
 The iPhone 6.9" slot is the asset-library placement group that accepts
 1320x2868 screenshots. Apple's deprecated screenshot-set enum for that same
@@ -32,6 +34,13 @@ BUNDLE_ID = "com.papiamentolearn.app"
 VERSION = "1.0.4"
 BUILD_NUMBER = "17"
 CONFIRM_VALUE = "submit-1.0.4"
+RELEASE_CONFIRM = "release-1.0.4"
+VERSION_ID = "59a5f305-3f99-4215-a3a8-110cf4074806"
+RELEASE_STATE = "PENDING_DEVELOPER_RELEASE"
+CONFIRM_FOR_MODE = {
+    "submit": CONFIRM_VALUE,
+    "release": RELEASE_CONFIRM,
+}
 FORBIDDEN_APP_IDS = frozenset({"6760415383", "6752577584"})
 PREFERRED_GROUP = "IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE"
 CLASSIC_DISPLAY = "APP_IPHONE_67"
@@ -188,7 +197,8 @@ def load_screenshots() -> dict[str, list[dict[str, Any]]]:
 
 
 def mutation_allowed(mode: str, confirm: str) -> bool:
-    return mode == "submit" and confirm.strip() == CONFIRM_VALUE
+    expected = CONFIRM_FOR_MODE.get(mode)
+    return bool(expected) and confirm.strip() == expected
 
 
 def version_is_editable(state: str) -> bool:
@@ -1800,6 +1810,45 @@ def run_submit(client: Client) -> None:
     submit_review(client, target["id"])
 
 
+def release_version(client: Client) -> None:
+    """Release the approved iOS 1.0.4 version. This creates no other App Store change."""
+    load_app(client)
+    versions = list_versions(client)
+    target = find_target(versions)
+    if target is None:
+        die(f"No iOS version {VERSION} exists. Nothing was released.")
+    if target["id"] != VERSION_ID:
+        die(
+            f"iOS {VERSION} is {target['id']}, not the approved version {VERSION_ID}. Nothing was released."
+        )
+    state = target["state"]
+    if state in {
+        "PROCESSING_FOR_APP_STORE",
+        "PROCESSING_FOR_DISTRIBUTION",
+        "READY_FOR_SALE",
+        "READY_FOR_DISTRIBUTION",
+        "PENDING_APPLE_RELEASE",
+    }:
+        print(f"iOS {VERSION} is already {state}. No release request was created.")
+        return
+    if state != RELEASE_STATE:
+        die(f"iOS {VERSION} is {state or 'in an unknown state'}, not {RELEASE_STATE}. Nothing was released.")
+    created = client.mutate(
+        "POST",
+        "/v1/appStoreVersionReleaseRequests",
+        {
+            "data": {
+                "type": "appStoreVersionReleaseRequests",
+                "relationships": {
+                    "appStoreVersion": {"data": {"type": "appStoreVersions", "id": VERSION_ID}}
+                }
+            }
+        },
+    )
+    request_id = (created.get("data") or {}).get("id") or "created"
+    print(f"Released iOS {VERSION} ({VERSION_ID}). Release request {request_id}.")
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Submit ABC Island Lingo iOS 1.0.4, or report its status.")
     parser.add_argument("--mode", default=os.environ.get("SUBMIT_MODE", "status"))
@@ -1822,20 +1871,25 @@ def _main(argv: list[str] | None = None) -> None:
         return
     mode = (args.mode or "").strip().lower()
     confirm = args.confirm or ""
-    if mode not in {"status", "submit"}:
-        die("mode must be status or submit.")
+    if mode not in {"status", "submit", "release"}:
+        die("mode must be status, submit, or release.")
     if APP_ID in FORBIDDEN_APP_IDS:
         die(f"Refusing to use app {APP_ID}.")
-    if mode == "submit" and not mutation_allowed(mode, confirm):
+    if mode in {"submit", "release"} and not mutation_allowed(mode, confirm):
+        phrase = CONFIRM_FOR_MODE[mode]
         print(
-            "::error::Refusing to submit. The confirmation box must be submit-1.0.4. Nothing was changed.",
+            f"::error::Refusing to {mode}. The confirmation box must be {phrase}. Nothing was changed.",
             file=sys.stderr,
         )
         run_status(make_client(False))
         raise Stop(1)
-    if mutation_allowed(mode, confirm):
+    if mode == "submit":
         print(f"Confirmation accepted. Updating ABC Island Lingo {VERSION} and submitting it for review.")
         run_submit(make_client(True))
+        return
+    if mode == "release":
+        print(f"Confirmation accepted. Releasing ABC Island Lingo {VERSION} ({VERSION_ID}).")
+        release_version(make_client(True))
         return
     print("Status only. Nothing will be changed.")
     run_status(make_client(False))

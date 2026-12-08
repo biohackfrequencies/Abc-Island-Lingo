@@ -22,15 +22,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "status only reads. submit updates 1.0.4 and sends it to App Review."
+        description: "status only reads. submit sends 1.0.4 to App Review. release publishes the approved 1.0.4."
         required: true
         type: choice
         options:
           - status
           - submit
+          - release
         default: status
       confirm:
-        description: "Type submit-1.0.4 to allow submit. Any other text changes nothing."
+        description: "Type submit-1.0.4 to submit, or release-1.0.4 to release. Any other text changes nothing."
         required: true
         type: string
 
