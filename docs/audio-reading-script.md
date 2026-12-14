@@ -1813,9 +1813,9 @@ Record a person. Do not use a text-to-speech voice.
 
    `hol-kantika-di-pasku` · Christmas song · optional: Number 446
 
-447. **Kandela**
+447. **Bela**
 
-   `hol-kandela` · Candle · optional: Number 447
+   `hol-bela` · Candle · optional: Number 447
 
 448. **Tarheta di Pasku**
 

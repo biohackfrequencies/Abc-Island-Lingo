@@ -33,7 +33,7 @@ Curaçao and Bonaire spelling (Papiamentu). Aruba’s etymological spelling was 
 | Strea di Pasku | Christmas star | **strea** is glossed ster. Compound with **Pasku**. |
 | Palu di Pasku | Christmas tree | **palu** is the course word for tree, and a headword. Compound with **Pasku**. |
 | Kantika di Pasku | Christmas song | Headword **kantika**. Compound with **Pasku**. |
-| Kandela | Candle | Headword **kandela**. |
+| Bela | Candle | Headword **bela**. |
 | Tarheta di Pasku | Christmas card | Headword **tarheta**. Compound with **Pasku**. |
 | Ham di Pasku | Christmas ham | Native-speaker phrase. Headwords **ham** and **Pasku**. |
 | Bon Pasku pa henter famia! | Merry Christmas to the whole family! | Native-speaker sentence. Headwords **henter** and **famia**. |
