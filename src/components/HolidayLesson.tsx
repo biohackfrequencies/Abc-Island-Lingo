@@ -4,6 +4,8 @@ import { Check, PlayCircle } from 'lucide-react';
 import { seasonalViews } from '../content/seasonal';
 import { useSeasonalContent } from '../content/useSeasonalContent';
 import { messages } from '../i18n/messages';
+import { resolvedVariant } from '../lib/island';
+import { localizeSeasonalLesson } from '../lib/variantContent';
 import { localDateString } from '../lib/progress';
 import { useStore } from '../store/useStore';
 
@@ -14,8 +16,12 @@ function holidayForced(): boolean {
 
 function useHolidayViews() {
     const content = useSeasonalContent();
+    const variant = resolvedVariant(useStore((state) => state.islandVariant));
     const today = localDateString();
-    return seasonalViews(content, today, holidayForced());
+    return seasonalViews(content, today, holidayForced()).map((view) => ({
+        ...view,
+        lesson: localizeSeasonalLesson(view.lesson, variant),
+    }));
 }
 
 export const HolidayBanner: React.FC = () => {

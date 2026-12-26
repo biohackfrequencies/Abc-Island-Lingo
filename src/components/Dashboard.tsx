@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Flame, Layers, PlayCircle, RotateCcw, Zap } from 'lucide-react';
 import { lessons } from '../data/lessons';
+import { resolvedVariant } from '../lib/island';
+import { localizeLessonConfig } from '../lib/variantContent';
 import { effectiveStreak, isLessonLocked, localDateString } from '../lib/progress';
 import { formatDays, formatReviewCount, messages } from '../i18n/messages';
 import { useStore } from '../store/useStore';
@@ -18,6 +20,8 @@ export const Dashboard: React.FC = () => {
     const lastStudyDate = useStore((state) => state.lastStudyDate);
     const xp = useStore((state) => state.xp);
     const mistakes = useStore((state) => state.mistakes);
+    const islandVariant = useStore((state) => state.islandVariant);
+    const setIslandVariant = useStore((state) => state.setIslandVariant);
 
     if (!language) {
         return <div className="p-6 text-white">{messages.en.notSelected}</div>;
@@ -25,7 +29,8 @@ export const Dashboard: React.FC = () => {
 
     const copy = messages[language];
     const done = new Set(completedLessons);
-    const nextLesson = lessons.find((lesson) => !done.has(lesson.id)) ?? null;
+    const nextLessonRaw = lessons.find((lesson) => !done.has(lesson.id)) ?? null;
+    const nextLesson = nextLessonRaw ? localizeLessonConfig(nextLessonRaw, resolvedVariant(islandVariant)) : null;
     const nextLocked = !!nextLesson && isLessonLocked(nextLesson.unit, isPremium);
     const streakDays = effectiveStreak(streak, lastStudyDate, localDateString());
     const showPaywall = nextLocked;
@@ -43,7 +48,7 @@ export const Dashboard: React.FC = () => {
                 <div className="flex items-center gap-2 bg-slate-800/50 p-2 rounded-full border border-slate-700/50">
                     <span className="text-xl">{language === 'en' ? '🇺🇸' : language === 'es' ? '🇻🇪' : '🇳🇱'}</span>
                     <span className="text-gray-400">→</span>
-                    <span className="text-xl">🇦🇼</span>
+                    <span className="text-xl">{resolvedVariant(islandVariant) === 'aruba' ? '🇦🇼' : '🇨🇼'}</span>
                 </div>
             </header>
 
@@ -67,6 +72,21 @@ export const Dashboard: React.FC = () => {
                     </div>
                 </div>
             </div>
+
+            {islandVariant === null && (
+                <section className="mx-6 mb-6 rounded-3xl border border-brand-teal/40 bg-slate-800 p-5" data-testid="island-banner">
+                    <p className="text-brand-teal font-bold text-sm uppercase tracking-wide">{copy.islandBannerTitle}</p>
+                    <p className="text-gray-300 text-sm mt-2 mb-4">{copy.islandBannerBody}</p>
+                    <div className="grid gap-2">
+                        <button type="button" data-testid="banner-aruba" onClick={() => setIslandVariant('aruba')} className="rounded-xl bg-brand-teal px-4 py-3 font-bold text-slate-900">
+                            {copy.islandChooseAruba}
+                        </button>
+                        <button type="button" data-testid="banner-curacao" onClick={() => setIslandVariant('curacao')} className="rounded-xl bg-slate-700 px-4 py-3 font-bold text-white">
+                            {copy.islandKeep}
+                        </button>
+                    </div>
+                </section>
+            )}
 
             <HolidayBanner />
 

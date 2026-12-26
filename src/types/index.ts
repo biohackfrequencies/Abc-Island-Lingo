@@ -1,4 +1,5 @@
 export type Language = 'en' | 'nl' | 'es';
+export type { IslandVariant } from '../lib/island';
 
 export interface Lesson {
     id: string;

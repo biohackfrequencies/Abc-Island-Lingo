@@ -4,6 +4,8 @@ import { toDictionaryEntries } from '../content/remote';
 import { useRemoteContent } from '../content/useRemoteContent';
 import { dictionary } from '../data/dictionary';
 import { formatWordCount, messages, type MessageKey } from '../i18n/messages';
+import { resolvedVariant } from '../lib/island';
+import { localizeDictionaryEntry } from '../lib/variantContent';
 import { useStore } from '../store/useStore';
 import type { DictionaryEntry } from '../types';
 
@@ -21,14 +23,15 @@ function fold(value: string): string {
 
 export const Dictionary: React.FC = () => {
     const language = useStore((state) => state.language) ?? 'en';
+    const variant = resolvedVariant(useStore((state) => state.islandVariant));
     const remote = useRemoteContent();
     const copy = messages[language];
     const [searchTerm, setSearchTerm] = useState('');
     const query = fold(searchTerm.trim());
     const entries = useMemo(() => {
-        const merged = [...dictionary, ...toDictionaryEntries(remote.vocabulary)];
+        const merged = [...dictionary, ...toDictionaryEntries(remote.vocabulary)].map((entry) => localizeDictionaryEntry(entry, variant));
         return merged.sort((a, b) => a.papiamento.localeCompare(b.papiamento, 'en', { sensitivity: 'base' }));
-    }, [remote.vocabulary]);
+    }, [remote.vocabulary, variant]);
 
     const filtered = useMemo(() => {
         if (!query) return entries;

@@ -11,6 +11,8 @@ import { isLessonLocked } from '../lib/progress';
 import { useStore } from '../store/useStore';
 import type { Language, Question } from '../types';
 import { phraseIdForQuestion } from '../lib/phraseAudio';
+import { resolvedVariant } from '../lib/island';
+import { localizeLesson, localizeRemoteLesson, localizeSeasonalLesson } from '../lib/variantContent';
 import { answerFeedback, generateLesson, matchKey, questionForPractice } from '../utils/lessonGenerator';
 import { PaywallCard } from './PaywallCard';
 import { PhraseAudioButton } from './PhraseAudioButton';
@@ -106,6 +108,7 @@ export const LessonPlayer: React.FC = () => {
     const clearMistake = useStore((state) => state.clearMistake);
     const mistakes = useStore((state) => state.mistakes);
     const language = useStore((state) => state.language);
+    const islandVariant = resolvedVariant(useStore((state) => state.islandVariant));
     const isPremium = useStore((state) => state.isPremium);
     const currentLang = (language || 'en') as Language;
     const copy = messages[currentLang];
@@ -113,6 +116,8 @@ export const LessonPlayer: React.FC = () => {
     const remoteLesson = remote.lessons.find((lesson) => lesson.id === lessonId) ?? null;
     const seasonal = useSeasonalContent();
     const seasonalLesson = seasonal.lessons.find((lesson) => lesson.id === lessonId) ?? null;
+    const playableRemote = remoteLesson ? localizeRemoteLesson(remoteLesson, islandVariant) : null;
+    const playableSeasonal = seasonalLesson ? localizeSeasonalLesson(seasonalLesson, islandVariant) : null;
 
     const lessonConfig = lessons.find(l => l.id === lessonId);
     const locked = !isReview && (seasonalLesson
@@ -123,11 +128,11 @@ export const LessonPlayer: React.FC = () => {
 
     const lesson = useMemo(() => {
         if (isReview || locked) return null;
-        if (seasonalLesson) return toPlayableSeasonalLesson(seasonalLesson);
-        if (remoteLesson) return toPlayableLesson(remoteLesson);
+        if (playableSeasonal) return localizeLesson(toPlayableSeasonalLesson(playableSeasonal), islandVariant, currentLang);
+        if (playableRemote) return localizeLesson(toPlayableLesson(playableRemote), islandVariant, currentLang);
         if (!lessonConfig) return null;
-        return generateLesson(lessonConfig, currentLang);
-    }, [currentLang, isReview, lessonConfig, locked, remoteLesson, seasonalLesson]);
+        return generateLesson(lessonConfig, currentLang, islandVariant);
+    }, [currentLang, islandVariant, isReview, lessonConfig, locked, playableRemote, playableSeasonal]);
 
     const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -144,7 +149,7 @@ export const LessonPlayer: React.FC = () => {
         setReviewItems(mistakes.map((item) => ({
             key: item.key,
             lessonId: item.lessonId,
-            question: questionForPractice(item, currentLang),
+            question: questionForPractice(item, currentLang, islandVariant),
         })));
     }
 
@@ -154,7 +159,7 @@ export const LessonPlayer: React.FC = () => {
             ? reviewQueue
             : (lesson?.questions ?? []);
 
-    const lessonTitle = isReview ? copy.reviewTitle : (seasonalLesson?.title ?? remoteLesson?.title ?? lessonConfig?.title ?? copy.lessonMissing);
+    const lessonTitle = isReview ? copy.reviewTitle : (playableSeasonal?.title ?? playableRemote?.title ?? (lessonConfig ? generateLesson(lessonConfig, currentLang, islandVariant).title : copy.lessonMissing));
     if (isReview && !reviewItems) return <div className="h-[100dvh] bg-slate-900" />;
     if (isReview && questions.length === 0) return <LessonMessage title={copy.reviewEmptyTitle} body={copy.reviewEmptyBody} />;
     if (!isReview && !seasonalLesson && !remoteLesson && !lessonConfig) return <LessonMessage title={copy.lessonMissing} />;
@@ -284,7 +289,7 @@ export const LessonPlayer: React.FC = () => {
 
     const promptText = getLocalizedText(currentQuestion.prompt);
     const explanationText = getLocalizedText(currentQuestion.explanation);
-    const displayedCorrectAnswer = answerFeedback(currentQuestion, currentLang);
+    const displayedCorrectAnswer = answerFeedback(currentQuestion, currentLang, islandVariant);
 
     return (
         <div className="mx-auto flex h-[100dvh] w-full max-w-3xl flex-col overflow-hidden bg-gradient-to-b from-slate-900 to-slate-800 text-white shadow-2xl">

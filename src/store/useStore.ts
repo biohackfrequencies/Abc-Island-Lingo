@@ -4,6 +4,7 @@ import { getRemoteLesson } from '../content/remote';
 import { getSeasonalLesson } from '../content/seasonal';
 import { lessons } from '../data/lessons';
 import type { Language } from '../types';
+import type { IslandVariant } from '../lib/island';
 import { removeMistake, upsertMistake, type NewMistake, type StoredMistake } from '../lib/mistakes';
 import { gradeCard, type CardProgress } from '../lib/flashcardBoxes';
 import {
@@ -18,11 +19,13 @@ import {
 
 interface AppState extends ProgressSnapshot {
     language: Language | null;
+    islandVariant: IslandVariant | null;
     isPremium: boolean;
     displayName: string;
     mistakes: StoredMistake[];
     flashcards: Record<string, CardProgress>;
     setLanguage: (lang: Language) => void;
+    setIslandVariant: (variant: IslandVariant) => void;
     setPremium: (status: boolean) => void;
     setDisplayName: (name: string) => void;
     completeLesson: (lessonId: string) => void;
@@ -44,6 +47,7 @@ export const useStore = create<AppState>()(
     persist(
         (set, get) => ({
             language: null,
+            islandVariant: null,
             isPremium: false,
             mistakes: [],
             flashcards: {},
@@ -52,6 +56,7 @@ export const useStore = create<AppState>()(
                 language: lang,
                 displayName: isDefaultDisplayName(state.displayName) ? defaultDisplayName(lang) : state.displayName,
             })),
+            setIslandVariant: (variant) => set({ islandVariant: variant }),
             setPremium: (status) => set({ isPremium: status }),
             setDisplayName: (name) => {
                 const trimmed = name.trim();
@@ -82,6 +87,7 @@ export const useStore = create<AppState>()(
             }),
             resetProgress: () => set((state) => ({
                 language: null,
+                islandVariant: null,
                 isPremium: state.isPremium,
                 mistakes: [],
                 flashcards: {},
@@ -90,7 +96,7 @@ export const useStore = create<AppState>()(
         }),
         {
             name: 'papiamento-storage',
-            version: 4,
+            version: 5,
             migrate: (persisted, version) => migratePersistedState(persisted, version) as AppState,
         }
     )

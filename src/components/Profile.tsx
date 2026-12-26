@@ -14,6 +14,8 @@ const languages: { id: Language; flag: string; label: string }[] = [
 
 export const Profile: React.FC = () => {
     const language = useStore((state) => state.language);
+    const islandVariant = useStore((state) => state.islandVariant);
+    const setIslandVariant = useStore((state) => state.setIslandVariant);
     const displayName = useStore((state) => state.displayName);
     const xp = useStore((state) => state.xp);
     const streak = useStore((state) => state.streak);
@@ -86,6 +88,28 @@ export const Profile: React.FC = () => {
                             <span className="text-xl">{item.flag}</span> {item.label}
                         </button>
                     ))}
+                </div>
+            </div>
+
+            <div className="bg-slate-800 rounded-2xl p-6 border border-slate-700 mb-6" data-testid="island-settings">
+                <p className="text-sm text-gray-400 mb-4">{copy.islandSettings}</p>
+                <div className="grid gap-2">
+                    <button
+                        type="button"
+                        data-testid="profile-aruba"
+                        onClick={() => setIslandVariant('aruba')}
+                        className={`p-3 rounded-xl border text-left font-bold transition-all ${islandVariant === 'aruba' ? 'bg-brand-teal/20 border-brand-teal text-brand-teal' : 'bg-slate-900 border-slate-700 text-gray-400'}`}
+                    >
+                        {copy.islandAruba}
+                    </button>
+                    <button
+                        type="button"
+                        data-testid="profile-curacao"
+                        onClick={() => setIslandVariant('curacao')}
+                        className={`p-3 rounded-xl border text-left font-bold transition-all ${islandVariant !== 'aruba' ? 'bg-brand-teal/20 border-brand-teal text-brand-teal' : 'bg-slate-900 border-slate-700 text-gray-400'}`}
+                    >
+                        {copy.islandCuracao}
+                    </button>
                 </div>
             </div>
 

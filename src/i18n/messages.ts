@@ -112,6 +112,17 @@ const en = {
     holidayOffSeasonBody: 'Open any time. The banner returns next season.',
     holidayDone: 'Done',
     playPhrase: 'Play pronunciation',
+    islandTitle: 'Which spelling do you want to learn?',
+    islandAruba: 'Aruba Papiamento',
+    islandArubaBody: 'Etymological spelling, as used on Aruba.',
+    islandCuracao: 'Bonaire and Curaçao Papiamentu',
+    islandCuracaoBody: 'Phonological spelling, as used on Bonaire and Curaçao.',
+    islandSettings: 'Island spelling',
+    islandBannerTitle: 'Aruba Papiamento is now available',
+    islandBannerBody: 'Choose Aruba spelling or keep Bonaire and Curaçao spelling. Your progress and purchase stay on this device.',
+    islandKeep: 'Keep Bonaire and Curaçao',
+    islandChooseAruba: 'Learn Aruba Papiamento',
+    islandContinue: 'Continue',
 };
 
 const nl: typeof en = {
@@ -226,6 +237,17 @@ const nl: typeof en = {
     holidayOffSeasonBody: 'Altijd te openen. De banner komt volgend seizoen terug.',
     holidayDone: 'Klaar',
     playPhrase: 'Uitspraak',
+    islandTitle: 'Welke spelling wil je leren?',
+    islandAruba: 'Arubaans Papiamento',
+    islandArubaBody: 'Etymologische spelling, zoals op Aruba.',
+    islandCuracao: 'Papiaments van Bonaire en Curaçao',
+    islandCuracaoBody: 'Fonologische spelling, zoals op Bonaire en Curaçao.',
+    islandSettings: 'Eilandspelling',
+    islandBannerTitle: 'Arubaans Papiamento is nu beschikbaar',
+    islandBannerBody: 'Kies de Arubaanse spelling of houd de spelling van Bonaire en Curaçao. Je voortgang en aankoop blijven op dit apparaat.',
+    islandKeep: 'Houd Bonaire en Curaçao',
+    islandChooseAruba: 'Leer Arubaans Papiamento',
+    islandContinue: 'Verder',
 };
 
 const es: typeof en = {
@@ -340,6 +362,17 @@ const es: typeof en = {
     holidayOffSeasonBody: 'Siempre disponible. El aviso vuelve la próxima temporada.',
     holidayDone: 'Hecho',
     playPhrase: 'Pronunciación',
+    islandTitle: '¿Qué ortografía quieres aprender?',
+    islandAruba: 'Papiamento de Aruba',
+    islandArubaBody: 'Ortografía etimológica, como se usa en Aruba.',
+    islandCuracao: 'Papiamentu de Bonaire y Curazao',
+    islandCuracaoBody: 'Ortografía fonológica, como se usa en Bonaire y Curazao.',
+    islandSettings: 'Ortografía de la isla',
+    islandBannerTitle: 'El papiamento de Aruba ya está disponible',
+    islandBannerBody: 'Elige la ortografía de Aruba o sigue con la de Bonaire y Curazao. Tu progreso y tu compra se quedan en este dispositivo.',
+    islandKeep: 'Seguir con Bonaire y Curazao',
+    islandChooseAruba: 'Aprender papiamento de Aruba',
+    islandContinue: 'Continuar',
 };
 
 export const messages = { en, nl, es };

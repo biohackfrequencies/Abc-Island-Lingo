@@ -4,6 +4,8 @@ ABC Island Lingo teaches Papiamento to English, Dutch, and Spanish speakers. It 
 
 The app runs on iOS and Android with Capacitor, and the same UI runs in the browser for development.
 
+On the start screen, after choosing English, Dutch, or Spanish, the learner picks Aruba Papiamento or Bonaire/Curaçao Papiamentu. The choice is stored on the device and can be changed later in Profile. Lessons, flashcards, the word bank, conversations, culture phrases, and the holiday lesson follow the selected spelling. Remote and cached holiday files stay in Bonaire/Curaçao spelling so older app versions keep working; this version converts them on the device.
+
 ## Stack
 
 Capacitor 8, Vite, React 19, TypeScript, Tailwind CSS, and Zustand. Progress, the display name, streak, and XP are stored on the device.
