@@ -29,7 +29,7 @@ There is no Mac in this setup. GitHub builds the iOS app when you ask it to.
 1. Open the repository on GitHub and choose Actions.
 2. Choose **iOS TestFlight** in the left column.
 3. Choose **Run workflow**. Leave the branch as the one you want to ship.
-4. The build number box can stay empty. Empty uses the number already in Xcode, which is **17** for this release. Type a higher whole number only when Apple says that build was already uploaded.
+4. The build number box can stay empty. Empty uses the number already in Xcode, which is **18** for this release. Type a higher whole number only when Apple says that build was already uploaded.
 5. Run it.
 
 The workflow builds the web app, syncs the iOS project, archives it without signing, signs the IPA with Apple's cloud-managed App Store distribution, and uploads that build to TestFlight. It does not submit the app for App Store review. A fresh runner does not create an Apple Development certificate.
@@ -40,19 +40,19 @@ Signing uses the App Store Connect API key already stored as these four reposito
 
 This app uses Swift packages, so the workflow does not install CocoaPods.
 
-## Submit iOS 1.0.4 for App Review
+## Submit iOS 1.0.5 for App Review
 
-**iOS App Store submit 1.0.4** is a separate manual workflow. It does not build or upload a binary. GitHub only offers **Run workflow** after this file is on the default branch, `main`, so the pull request that adds it has to be merged first. Merging does not submit the app.
+**iOS App Store submit 1.0.5** is a separate manual workflow. It does not build or upload a binary. GitHub only offers **Run workflow** after this file is on the default branch, `main`, so the pull request that adds it has to be merged first. Merging does not submit the app.
 
 1. Open the repository on GitHub and choose Actions.
-2. Choose **iOS App Store submit 1.0.4**.
+2. Choose **iOS App Store submit 1.0.5**.
 3. Choose **Run workflow** on `main`.
 4. Leave mode as **status** and type anything in the confirmation box to read the version, the build processing state, and the iPhone 6.9" screenshot sets. That changes nothing.
-5. To submit, set mode to **submit** and type `submit-1.0.4` in the confirmation box.
+5. To submit, set mode to **submit** and type `submit-1.0.5` in the confirmation box.
 
-A submit run creates App Store version 1.0.4 when no editable 1.0.4 exists, sets What's New for English (U.S.), Dutch, and Spanish (Mexico), attaches build 17 after Apple finishes processing it, replaces the iPhone 6.9" screenshots in those three languages with the six images under `app-store/ios/1.0.4/screenshots`, and sends that version to App Review. It does not change price, availability, or in-app purchases.
+A submit run creates App Store version 1.0.5 when no editable 1.0.5 exists, sets What's New for English (U.S.), Dutch, and Spanish (Mexico) from `app-store/ios/1.0.5/whats-new`, attaches build 18 after Apple finishes processing it, and sends that version to App Review. Screenshots stay the existing iPhone 6.9" images under `app-store/ios/1.0.4/screenshots`. Release stays manual: Apple holds an approved 1.0.5 until a separate release run. It does not change price, availability, or in-app purchases.
 
-To publish an approved build that Apple is holding for the developer, set mode to **release** and type `release-1.0.4`. That releases only iOS version 1.0.4, and only while its state is Pending Developer Release.
+To publish an approved build that Apple is holding for the developer, set mode to **release** and type `release-1.0.5`. That releases only iOS version 1.0.5, and only while its state is Pending Developer Release.
 
 ## Versions for this release
 

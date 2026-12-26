@@ -1,4 +1,4 @@
-# Submit ABC Island Lingo iOS 1.0.4 for App Store review.
+# Submit ABC Island Lingo iOS 1.0.5 for App Store review.
 # Started only by hand. A push does not run this.
 # GitHub lists workflow_dispatch only after this file is on the default branch.
 #
@@ -6,9 +6,10 @@
 # does not submit. This one never builds or uploads a binary.
 #
 # It talks only to ABC Island Lingo, app 6757818698, bundle id
-# com.papiamentolearn.app. The app id, version 1.0.4, and build 17 are fixed
+# com.papiamentolearn.app. The app id, version 1.0.5, and build 18 are fixed
 # in scripts/asc_submit_ios.py. There is no input that can point it at
-# another app, version, or build.
+# another app, version, or build. Apple holds an approved 1.0.5 until a
+# separate release run.
 #
 # Secrets, and no others:
 #   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64
@@ -16,13 +17,13 @@
 # Team key used to cloud-sign the TestFlight upload. An Admin key can create
 # a version, edit metadata, and submit for review.
 
-name: iOS App Store submit 1.0.4
+name: iOS App Store submit 1.0.5
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "status only reads. submit sends 1.0.4 to App Review. release publishes the approved 1.0.4."
+        description: "status only reads. submit sends 1.0.5 to App Review. release publishes the approved 1.0.5."
         required: true
         type: choice
         options:
@@ -31,12 +32,12 @@ on:
           - release
         default: status
       confirm:
-        description: "Type submit-1.0.4 to submit, or release-1.0.4 to release. Any other text changes nothing."
+        description: "Type submit-1.0.5 to submit, or release-1.0.5 to release. Any other text changes nothing."
         required: true
         type: string
 
 concurrency:
-  group: ios-appstore-submit-1-0-4
+  group: ios-appstore-submit-1-0-5
   cancel-in-progress: false
 
 permissions:
@@ -44,7 +45,7 @@ permissions:
 
 jobs:
   app-store:
-    name: Report or submit iOS 1.0.4
+    name: Report or submit iOS 1.0.5
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -79,7 +80,7 @@ jobs:
           fi
           echo "ASC_KEY_PATH=${key_path}" >> "${GITHUB_ENV}"
 
-      - name: Report or submit iOS 1.0.4
+      - name: Report or submit iOS 1.0.5
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
