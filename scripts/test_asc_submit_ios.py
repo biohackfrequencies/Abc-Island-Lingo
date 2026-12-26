@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local checks for the iOS 1.0.4 App Store submit workflow. No network."""
+"""Local checks for the iOS 1.0.5 App Store submit workflow. No network."""
 
 from __future__ import annotations
 
@@ -18,21 +18,21 @@ import asc_submit_ios as asc  # noqa: E402
 
 
 ENGLISH = (
-    "- New: a free Christmas and New Year lesson, Bon Pasku i Felis Aña Nobo. "
-    "Learn the island greetings and wishes for the holidays, free for everyone "
-    "from 1 December through 10 January.\n"
+    "- New: choose Aruba Papiamento or Bonaire and Curaçao Papiamentu. "
+    "You can change the spelling later in Profile.\n"
+    "- The Christmas and New Year lesson is no longer in the app.\n"
     "- Small fixes and improvements."
 )
 DUTCH = (
-    "- Nieuw: een gratis kerst- en nieuwjaarsles, Bon Pasku i Felis Aña Nobo. "
-    "Leer de feestelijke groeten en wensen van de eilanden, gratis voor iedereen "
-    "van 1 december tot en met 10 januari.\n"
+    "- Nieuw: kies Arubaans Papiamento of Papiaments van Bonaire en Curaçao. "
+    "Je kunt de spelling later wijzigen in Profiel.\n"
+    "- De kerst- en nieuwjaarsles zit niet meer in de app.\n"
     "- Kleine verbeteringen en reparaties."
 )
 SPANISH = (
-    "- Nuevo: una lección gratis de Navidad y Año Nuevo, Bon Pasku i Felis Aña Nobo. "
-    "Aprende los saludos y deseos de las islas para las fiestas, gratis para todos "
-    "del 1 de diciembre al 10 de enero.\n"
+    "- Nuevo: elige papiamento de Aruba o papiamentu de Bonaire y Curazao. "
+    "Puedes cambiar la ortografía después en Perfil.\n"
+    "- La lección de Navidad y Año Nuevo ya no está en la app.\n"
     "- Pequeñas mejoras y correcciones."
 )
 
@@ -65,17 +65,17 @@ class SubmitRulesTest(unittest.TestCase):
                 self.assertEqual(len(row["md5"]), 32)
 
     def test_confirmation_gate(self) -> None:
-        self.assertTrue(asc.mutation_allowed("submit", "submit-1.0.4"))
-        self.assertTrue(asc.mutation_allowed("submit", " submit-1.0.4 "))
-        self.assertFalse(asc.mutation_allowed("status", "submit-1.0.4"))
-        self.assertFalse(asc.mutation_allowed("submit", "submit-1.0.3"))
-        self.assertFalse(asc.mutation_allowed("submit", "Submit-1.0.4"))
+        self.assertTrue(asc.mutation_allowed("submit", "submit-1.0.5"))
+        self.assertTrue(asc.mutation_allowed("submit", " submit-1.0.5 "))
+        self.assertFalse(asc.mutation_allowed("status", "submit-1.0.5"))
+        self.assertFalse(asc.mutation_allowed("submit", "submit-1.0.4"))
+        self.assertFalse(asc.mutation_allowed("submit", "Submit-1.0.5"))
         self.assertFalse(asc.mutation_allowed("submit", ""))
-        self.assertTrue(asc.mutation_allowed("release", "release-1.0.4"))
-        self.assertTrue(asc.mutation_allowed("release", " release-1.0.4 "))
-        self.assertFalse(asc.mutation_allowed("release", "submit-1.0.4"))
-        self.assertFalse(asc.mutation_allowed("submit", "release-1.0.4"))
-        self.assertFalse(asc.mutation_allowed("status", "release-1.0.4"))
+        self.assertTrue(asc.mutation_allowed("release", "release-1.0.5"))
+        self.assertTrue(asc.mutation_allowed("release", " release-1.0.5 "))
+        self.assertFalse(asc.mutation_allowed("release", "submit-1.0.5"))
+        self.assertFalse(asc.mutation_allowed("submit", "release-1.0.5"))
+        self.assertFalse(asc.mutation_allowed("status", "release-1.0.5"))
 
     def test_only_editable_versions_are_reused(self) -> None:
         for state in ("PREPARE_FOR_SUBMISSION", "REJECTED", "METADATA_REJECTED", "DEVELOPER_REJECTED", "INVALID_BINARY"):
@@ -83,15 +83,76 @@ class SubmitRulesTest(unittest.TestCase):
         for state in ("WAITING_FOR_REVIEW", "IN_REVIEW", "READY_FOR_SALE", "READY_FOR_DISTRIBUTION", ""):
             self.assertFalse(asc.version_is_editable(state), state)
 
-    def test_release_type_comes_from_the_live_version(self) -> None:
+    def test_copyright_template_comes_from_the_live_version(self) -> None:
         versions = [
-            {"id": "new", "version": "1.0.4", "state": "PREPARE_FOR_SUBMISSION", "platform": "IOS", "release_type": None, "created": "2026-12-07"},
-            {"id": "old", "version": "1.0.3", "state": "READY_FOR_SALE", "platform": "IOS", "release_type": "MANUAL", "created": "2026-11-01"},
-            {"id": "draft", "version": "1.0.2", "state": "PREPARE_FOR_SUBMISSION", "platform": "IOS", "release_type": "AFTER_APPROVAL", "created": "2026-12-01"},
+            {"id": "new", "version": "1.0.5", "state": "PREPARE_FOR_SUBMISSION", "platform": "IOS", "release_type": None, "created": "2026-12-26"},
+            {"id": "old", "version": "1.0.4", "state": "READY_FOR_SALE", "platform": "IOS", "release_type": "MANUAL", "created": "2026-12-07"},
+            {"id": "draft", "version": "1.0.3", "state": "PREPARE_FOR_SUBMISSION", "platform": "IOS", "release_type": "AFTER_APPROVAL", "created": "2026-12-01"},
         ]
         chosen = asc.template_version(versions, "new")
         self.assertEqual(chosen["id"], "old")
-        self.assertIn(chosen["release_type"], asc.COPYABLE_RELEASE_TYPES)
+        self.assertEqual(asc.VERSION, "1.0.5")
+        self.assertEqual(asc.BUILD_NUMBER, "18")
+        self.assertIn("1.0.5", str(asc.NOTES_ROOT))
+        self.assertIn("1.0.4", str(asc.SHOT_ROOT))
+
+    def test_empty_release_type_is_set_to_manual(self) -> None:
+        patches: list[dict] = []
+
+        def send(method, url, headers, body, timeout):
+            del headers, timeout
+            if method == "PATCH":
+                patches.append(json.loads(body or b"{}"))
+                return 200, {}, b'{"data":{"type":"appStoreVersions","id":"version-1-0-5"}}'
+            payload = {
+                "data": [
+                    {
+                        "type": "appStoreVersions",
+                        "id": "version-1-0-5",
+                        "attributes": {
+                            "versionString": "1.0.5",
+                            "appStoreState": "PREPARE_FOR_SUBMISSION",
+                            "platform": "IOS",
+                            "releaseType": "MANUAL" if patches else None,
+                            "copyright": "set",
+                        },
+                    }
+                ]
+            }
+            return 200, {}, json.dumps(payload).encode()
+
+        client = asc.Client(lambda: "token", allow_mutation=True, send=send)
+        client.scope.allow("version-1-0-5")
+        target = {
+            "id": "version-1-0-5",
+            "version": "1.0.5",
+            "state": "PREPARE_FOR_SUBMISSION",
+            "platform": "IOS",
+            "release_type": None,
+            "copyright": "set",
+            "created": "2026-12-26",
+        }
+        updated = asc.fill_empty_version_fields(client, target, [target])
+        self.assertEqual(patches[0]["data"]["attributes"]["releaseType"], "MANUAL")
+        self.assertEqual(updated["release_type"], "MANUAL")
+
+    def test_automatic_release_is_refused(self) -> None:
+        def send(method, url, headers, body, timeout):
+            del url, headers, body, timeout
+            return 500, {}, b'{"errors":[{"status":"500","detail":"must not change release type"}]}'
+
+        client = asc.Client(lambda: "token", allow_mutation=True, send=send)
+        target = {
+            "id": "version-1-0-5",
+            "version": "1.0.5",
+            "state": "PREPARE_FOR_SUBMISSION",
+            "platform": "IOS",
+            "release_type": "AFTER_APPROVAL",
+            "copyright": "set",
+            "created": "2026-12-26",
+        }
+        with self.assertRaises(asc.Stop):
+            asc.fill_empty_version_fields(client, target, [target])
 
     def test_screenshot_system_choice(self) -> None:
         self.assertEqual(asc.screenshot_systems(True, 4, True, 4), ["asset", "classic"])
@@ -262,14 +323,14 @@ class SubmitRulesTest(unittest.TestCase):
             del headers, body, timeout
             calls.append(method)
             if method != "GET":
-                return 500, {}, b'{"errors":[{"status":"500","detail":"must reuse 1.0.4"}]}'
+                return 500, {}, b'{"errors":[{"status":"500","detail":"must reuse 1.0.5"}]}'
             payload = {
                 "data": [
                     {
                         "type": "appStoreVersions",
                         "id": "59a5f305-3f99-4215-a3a8-110cf4074806",
                         "attributes": {
-                            "versionString": "1.0.4",
+                            "versionString": "1.0.5",
                             "appStoreState": "PREPARE_FOR_SUBMISSION",
                             "platform": "IOS",
                             "releaseType": "MANUAL",
@@ -288,7 +349,7 @@ class SubmitRulesTest(unittest.TestCase):
         self.assertEqual(target["state"], "PREPARE_FOR_SUBMISSION")
         self.assertEqual(calls, ["GET"])
 
-    def _release_client(self, state: str, version_id: str | None = None):
+    def _release_client(self, state: str, version: str = "1.0.5", version_id: str = "version-1-0-5"):
         posts: list[tuple[str, bytes | None]] = []
 
         def send(method, url, headers, body, timeout):
@@ -309,9 +370,9 @@ class SubmitRulesTest(unittest.TestCase):
                 "data": [
                     {
                         "type": "appStoreVersions",
-                        "id": version_id or asc.VERSION_ID,
+                        "id": version_id,
                         "attributes": {
-                            "versionString": "1.0.4",
+                            "versionString": version,
                             "appStoreState": state,
                             "platform": "IOS",
                         },
@@ -331,7 +392,7 @@ class SubmitRulesTest(unittest.TestCase):
         parsed = json.loads(body or b"{}")
         self.assertEqual(
             parsed["data"]["relationships"]["appStoreVersion"]["data"]["id"],
-            asc.VERSION_ID,
+            "version-1-0-5",
         )
         self.assertEqual(set(parsed["data"]), {"type", "relationships"})
 
@@ -340,7 +401,7 @@ class SubmitRulesTest(unittest.TestCase):
         with self.assertRaises(asc.Stop):
             asc.release_version(client)
         self.assertEqual(posts, [])
-        client, posts = self._release_client("PENDING_DEVELOPER_RELEASE", "someone-else")
+        client, posts = self._release_client("PENDING_DEVELOPER_RELEASE", version="1.0.4")
         with self.assertRaises(asc.Stop):
             asc.release_version(client)
         self.assertEqual(posts, [])
@@ -428,8 +489,10 @@ class SubmitRulesTest(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertNotIn("\n  push:", workflow)
         self.assertNotIn("pull_request:", workflow)
-        self.assertIn("submit-1.0.4", workflow)
-        self.assertIn("release-1.0.4", workflow)
+        self.assertIn("submit-1.0.5", workflow)
+        self.assertIn("release-1.0.5", workflow)
+        self.assertNotIn("submit-1.0.4", workflow)
+        self.assertNotIn("release-1.0.4", workflow)
         self.assertIn("\n          - release", workflow)
         self.assertNotIn("6760415383", workflow)
         self.assertNotIn("6752577584", workflow)

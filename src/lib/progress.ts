@@ -1,6 +1,7 @@
 import { readFlashcards, type CardProgress } from './flashcardBoxes';
 import { isStoredMistake, type StoredMistake } from './mistakes';
 import type { Language } from '../types';
+import { isIslandVariant, type IslandVariant } from './island';
 
 export const FREE_UNIT_MAX = 2;
 export const XP_PER_LESSON = 15;
@@ -66,6 +67,7 @@ export function nextStreak(streak: number, lastStudyDate: string | null, today: 
  */
 export function migratePersistedState(persisted: unknown, version: number): ProgressSnapshot & {
     language: Language | null;
+    islandVariant: IslandVariant | null;
     isPremium: boolean;
     displayName: string;
     mistakes: StoredMistake[];
@@ -73,12 +75,14 @@ export function migratePersistedState(persisted: unknown, version: number): Prog
 } {
     const raw = (persisted ?? {}) as Partial<ProgressSnapshot> & {
         language?: Language | null;
+        islandVariant?: unknown;
         isPremium?: boolean;
         displayName?: string;
         mistakes?: unknown;
         completedLessons?: unknown;
         flashcards?: unknown;
     };
+    const islandVariant = isIslandVariant(raw.islandVariant) ? raw.islandVariant : null;
     const flashcards = readFlashcards(raw.flashcards);
     const completed = Array.from(new Set(
         (Array.isArray(raw.completedLessons) ? raw.completedLessons : []).filter((id): id is string => typeof id === 'string'),
@@ -87,6 +91,7 @@ export function migratePersistedState(persisted: unknown, version: number): Prog
     if (version >= 1 && typeof raw.xp === 'number' && raw.displayName) {
         return {
             language: raw.language ?? null,
+            islandVariant,
             isPremium: Boolean(raw.isPremium),
             completedLessons: completed,
             mistakes,
@@ -99,6 +104,7 @@ export function migratePersistedState(persisted: unknown, version: number): Prog
     }
     return {
         language: raw.language ?? null,
+        islandVariant,
         isPremium: Boolean(raw.isPremium),
         completedLessons: completed,
         mistakes,

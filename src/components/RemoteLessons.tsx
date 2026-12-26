@@ -3,11 +3,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Check, Lock } from 'lucide-react';
 import { useRemoteContent } from '../content/useRemoteContent';
 import { messages } from '../i18n/messages';
+import { resolvedVariant } from '../lib/island';
+import { localizeRemoteContent } from '../lib/variantContent';
 import { useStore } from '../store/useStore';
 
 export const PhraseOfTheWeek: React.FC = () => {
     const language = useStore((state) => state.language) ?? 'en';
-    const content = useRemoteContent();
+    const variant = resolvedVariant(useStore((state) => state.islandVariant));
+    const content = localizeRemoteContent(useRemoteContent(), variant);
     const phrase = content.phraseOfTheWeek;
     const copy = messages[language];
 
@@ -25,7 +28,8 @@ export const RemoteLessonList: React.FC<{ onLocked?: () => void }> = ({ onLocked
     const language = useStore((state) => state.language) ?? 'en';
     const isPremium = useStore((state) => state.isPremium);
     const completedLessons = useStore((state) => state.completedLessons);
-    const content = useRemoteContent();
+    const variant = resolvedVariant(useStore((state) => state.islandVariant));
+    const content = localizeRemoteContent(useRemoteContent(), variant);
     const copy = messages[language];
     const done = new Set(completedLessons);
 

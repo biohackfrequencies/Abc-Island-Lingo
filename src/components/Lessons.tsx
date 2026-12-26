@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Layers } from 'lucide-react';
 import { messages } from '../i18n/messages';
 import { useStore } from '../store/useStore';
-import { HolidayLessonLinks } from './HolidayLesson';
 import { LessonCatalog } from './LessonCatalog';
 import { RemoteLessonList } from './RemoteLessons';
 
@@ -24,7 +23,6 @@ export const Lessons: React.FC = () => {
                 </Link>
             </header>
             <div className="px-6 pb-6">
-                <HolidayLessonLinks variant="lessons" />
                 <RemoteLessonList />
                 <LessonCatalog />
             </div>

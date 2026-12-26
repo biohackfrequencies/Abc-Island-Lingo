@@ -9,9 +9,9 @@ Do not pause between the number and the phrase. A pause is only between phrases.
 If a pause does land after every number, the splitter still keeps the phrase and drops the number.
 Record a person. Do not use a text-to-speech voice.
 
-455 phrases, in the same order as docs/audio-recording-script.csv, in batches of 50.
+433 phrases, in the same order as docs/audio-recording-script.csv, in batches of 50.
 
-## Batch 1 of 10 — 1 to 50
+## Batch 1 of 9 — 1 to 50
 
 1. **Bon dia**
 
@@ -213,7 +213,7 @@ Record a person. Do not use a text-to-speech voice.
 
    `sent-num-1` · I am thirty years old · optional: Number 50
 
-## Batch 2 of 10 — 51 to 100
+## Batch 2 of 9 — 51 to 100
 
 51. **Esaki ta kosta shen florin**
 
@@ -415,7 +415,7 @@ Record a person. Do not use a text-to-speech voice.
 
    `rest-8` · The bill please · optional: Number 100
 
-## Batch 3 of 10 — 101 to 150
+## Batch 3 of 9 — 101 to 150
 
 101. **Mi kièr kome**
 
@@ -617,7 +617,7 @@ Record a person. Do not use a text-to-speech voice.
 
    `plc-3` · Pharmacy · optional: Number 150
 
-## Batch 4 of 10 — 151 to 200
+## Batch 4 of 9 — 151 to 200
 
 151. **Supermerkado**
 
@@ -819,7 +819,7 @@ Record a person. Do not use a text-to-speech voice.
 
    `shop-3` · Expensive · optional: Number 200
 
-## Batch 5 of 10 — 201 to 250
+## Batch 5 of 9 — 201 to 250
 
 201. **Plaka**
 
@@ -1021,7 +1021,7 @@ Record a person. Do not use a text-to-speech voice.
 
    `gram-eat-fut` · He will eat bread · optional: Number 250
 
-## Batch 6 of 10 — 251 to 300
+## Batch 6 of 9 — 251 to 300
 
 251. **Nan ta drumi**
 
@@ -1223,7 +1223,7 @@ Record a person. Do not use a text-to-speech voice.
 
    `trav-5` · Ticket · optional: Number 300
 
-## Batch 7 of 10 — 301 to 350
+## Batch 7 of 9 — 301 to 350
 
 301. **Taksi**
 
@@ -1425,7 +1425,7 @@ Record a person. Do not use a text-to-speech voice.
 
    `sent-fam-3` · My aunt lives in Aruba · optional: Number 350
 
-## Batch 8 of 10 — 351 to 400
+## Batch 8 of 9 — 351 to 400
 
 351. **Lanta**
 
@@ -1627,7 +1627,7 @@ Record a person. Do not use a text-to-speech voice.
 
    `sent-plur-3` · The children are playing · optional: Number 400
 
-## Batch 9 of 10 — 401 to 450
+## Batch 9 of 9 — 401 to 433
 
 401. **Nos tin dos kasnan**
 
@@ -1760,94 +1760,4 @@ Record a person. Do not use a text-to-speech voice.
 433. **Kiko ta bo konklushon?**
 
    `sent-acad-3` · What is your conclusion? · optional: Number 433
-
-434. **Bon Pasku**
-
-   `hol-bon-pasku` · Merry Christmas · optional: Number 434
-
-435. **Felis Pasku**
-
-   `hol-felis-pasku` · Happy Christmas · optional: Number 435
-
-436. **Felis Aña Nobo**
-
-   `hol-felis-ana-nobo` · Happy New Year · optional: Number 436
-
-437. **Bon Aña**
-
-   `hol-bon-ana` · A prosperous new year · optional: Number 437
-
-438. **Bon Pasku i un felis Aña Nobo!**
-
-   `hol-bon-pasku-felis-ana` · Merry Christmas and a happy New Year! · optional: Number 438
-
-439. **Pasku di Nasementu**
-
-   `hol-pasku-di-nasementu` · Christmas · optional: Number 439
-
-440. **Aña Nobo**
-
-   `hol-ana-nobo` · New Year · optional: Number 440
-
-441. **Aña Bieu**
-
-   `hol-ana-bieu` · New Year's Eve · optional: Number 441
-
-442. **Regalo**
-
-   `hol-regalo` · Gift · optional: Number 442
-
-443. **Pagara**
-
-   `hol-pagara` · A long roll of fireworks · optional: Number 443
-
-444. **Strea di Pasku**
-
-   `hol-strea-di-pasku` · Christmas star · optional: Number 444
-
-445. **Palu di Pasku**
-
-   `hol-palu-di-pasku` · Christmas tree · optional: Number 445
-
-446. **Kantika di Pasku**
-
-   `hol-kantika-di-pasku` · Christmas song · optional: Number 446
-
-447. **Bela**
-
-   `hol-bela` · Candle · optional: Number 447
-
-448. **Tarheta di Pasku**
-
-   `hol-tarheta-di-pasku` · Christmas card · optional: Number 448
-
-449. **Ham di Pasku**
-
-   `hol-ham-di-pasku` · Christmas ham · optional: Number 449
-
-450. **Bon Pasku pa henter famia!**
-
-   `hol-henter-famia` · Merry Christmas to the whole family! · optional: Number 450
-
-## Batch 10 of 10 — 451 to 455
-
-451. **Mi ta deseá bo un felis Aña Nobo.**
-
-   `hol-desea` · I wish you a happy New Year. · optional: Number 451
-
-452. **Ponche krema**
-
-   `hol-ponche-krema` · Creamy rum punch · optional: Number 452
-
-453. **Bolo pretu**
-
-   `hol-bolo-pretu` · Dark holiday cake · optional: Number 453
-
-454. **Fèrf kas**
-
-   `hol-ferf-kas` · Paint the house for the holidays · optional: Number 454
-
-455. **Tambú**
-
-   `hol-tambu` · Traditional drum music · optional: Number 455
 

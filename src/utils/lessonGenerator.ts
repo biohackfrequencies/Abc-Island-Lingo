@@ -1,7 +1,9 @@
-import { conversations, type Conversation } from '../data/conversations';
+import { type Conversation } from '../data/conversations';
 import { pictureFor } from '../data/pictures';
-import { vocabulary, type VocabEntry } from '../data/vocabulary';
+import { type VocabEntry } from '../data/vocabulary';
 import type { Language, Lesson, LessonConfig, MatchPair, Question } from '../types';
+import { resolvedVariant, type IslandVariant } from '../lib/island';
+import { conversationsFor, localizeLesson, localizeQuestion, vocabularyFor } from '../lib/variantContent';
 import { vocabEmoji } from './emoji';
 import {
     baseSize,
@@ -49,19 +51,19 @@ function uniqueStrings(correct: string, extras: string[], limit: number): string
     return picked;
 }
 
-function getDistractors(target: VocabEntry, count: number, localPool: VocabEntry[], rng: () => number): VocabEntry[] {
+function getDistractors(target: VocabEntry, count: number, localPool: VocabEntry[], rng: () => number, poolSource: VocabEntry[]): VocabEntry[] {
     let pool = localPool.filter((entry) => entry.id !== target.id && entry.type === target.type);
     const add = (extra: VocabEntry[]) => {
         const fresh = extra.filter((entry) => entry.id !== target.id && !pool.some((item) => item.id === entry.id));
         pool = [...pool, ...shuffle(fresh, rng).slice(0, Math.max(0, count - pool.length))];
     };
     if (pool.length < count) {
-        add(vocabulary.filter((entry) => entry.category === target.category && entry.type === target.type));
+        add(poolSource.filter((entry) => entry.category === target.category && entry.type === target.type));
     }
     if (pool.length < count) {
-        add(vocabulary.filter((entry) => entry.type === target.type));
+        add(poolSource.filter((entry) => entry.type === target.type));
     }
-    if (pool.length < count) add(vocabulary);
+    if (pool.length < count) add(poolSource);
     return shuffle(pool, rng).slice(0, count);
 }
 
@@ -110,12 +112,12 @@ function plainAnswer(question: Question, lang: Language): string {
 }
 
 /** What to show after a miss. Picture taps grade the file path, so the learner sees the word. */
-export function answerFeedback(question: Question, lang: Language): string {
+export function answerFeedback(question: Question, lang: Language, variant: IslandVariant = 'curacao'): string {
     const raw = plainAnswer(question, lang);
     const looksLikeFile = raw.includes('/assets/') || /\.(webp|png|jpe?g|gif)$/i.test(raw);
     if (question.type !== 'tap-picture' && question.type !== 'picture-word' && !looksLikeFile) return raw;
     const entry = question.sourceId
-        ? vocabulary.find((item) => item.id === question.sourceId)
+        ? vocabularyFor(resolvedVariant(variant)).find((item) => item.id === question.sourceId)
         : undefined;
     if (!entry) {
         const label = question.pictures?.find((tile) => tile.src === raw)?.label;
@@ -127,7 +129,7 @@ export function answerFeedback(question: Question, lang: Language): string {
 }
 
 /** Danki and Ayó already have photos. The greeting phrases in the first lesson do not. */
-function greetingPhotoQuestions(config: LessonConfig, lang: Language): Question[] {
+function greetingPhotoQuestions(config: LessonConfig, lang: Language, poolSource: VocabEntry[]): Question[] {
     if (config.id !== 'l1-basics') return [];
     const specs: { id: string; kind: 'tap-picture' | 'picture-word' }[] = [
         { id: 'bas-7', kind: 'tap-picture' },
@@ -135,21 +137,21 @@ function greetingPhotoQuestions(config: LessonConfig, lang: Language): Question[
     ];
     const extras: Question[] = [];
     for (const spec of specs) {
-        const vocab = vocabulary.find((entry) => entry.id === spec.id);
+        const vocab = poolSource.find((entry) => entry.id === spec.id);
         if (!vocab || !pictureFor(vocab.id)) continue;
         const id = `q-${vocab.id}-${spec.kind}-greeting`;
         const rng = rngFor(`${config.id}:${lang}:${vocab.id}:${spec.kind}`);
         const built = spec.kind === 'tap-picture'
-            ? generateTapPicture(id, vocab, lang, rng, config.level === 'A1')
-            : generatePictureWord(id, vocab, lang, rng);
+            ? generateTapPicture(id, vocab, lang, rng, config.level === 'A1', poolSource)
+            : generatePictureWord(id, vocab, lang, rng, poolSource);
         if (built) extras.push(tagQuestion(built, vocab.id));
     }
     return extras;
 }
 
-function generateMultipleChoice(id: string, vocab: VocabEntry, lang: Language, pool: VocabEntry[], rng: () => number): Question {
+function generateMultipleChoice(id: string, vocab: VocabEntry, lang: Language, pool: VocabEntry[], rng: () => number, poolSource: VocabEntry[]): Question {
     const correct = displayPap(vocab);
-    const distractors = getDistractors(vocab, 6, pool, rng).map(displayPap);
+    const distractors = getDistractors(vocab, 6, pool, rng, poolSource).map(displayPap);
     const prompts: Record<Language, string> = {
         en: `How do you say "${vocab.meanings.en}"?`,
         nl: `Hoe zeg je "${vocab.meanings.nl}"?`,
@@ -166,9 +168,9 @@ function generateMultipleChoice(id: string, vocab: VocabEntry, lang: Language, p
     };
 }
 
-function generateTranslate(id: string, vocab: VocabEntry, lang: Language, pool: VocabEntry[], rng: () => number): Question {
+function generateTranslate(id: string, vocab: VocabEntry, lang: Language, pool: VocabEntry[], rng: () => number, poolSource: VocabEntry[]): Question {
     const correct = vocab.meanings[lang];
-    const distractors = getDistractors(vocab, 6, pool, rng).map((entry) => entry.meanings[lang]);
+    const distractors = getDistractors(vocab, 6, pool, rng, poolSource).map((entry) => entry.meanings[lang]);
     const prompts: Record<Language, string> = {
         en: `What does "${displayPap(vocab)}" mean?`,
         nl: `Wat betekent "${displayPap(vocab)}"?`,
@@ -220,10 +222,9 @@ function generateOrder(id: string, vocab: VocabEntry, lang: Language, rng: () =>
     };
 }
 
-function generateCloze(id: string, vocab: VocabEntry, lang: Language, pool: VocabEntry[], rng: () => number): Question {
+function generateCloze(id: string, vocab: VocabEntry, lang: Language, pool: VocabEntry[], rng: () => number, poolSource: VocabEntry[], grammar: string[]): Question {
     const { hidden, display } = blankOf(vocab);
-    const fromLesson = getDistractors(vocab, 6, pool, rng).map(clozeToken);
-    const grammar = ['ta', 'tin', 'bai', 'kièr', 'por', 'a', 'lo'];
+    const fromLesson = getDistractors(vocab, 6, pool, rng, poolSource).map(clozeToken);
     const extras = shuffle([...fromLesson, ...grammar], rng).filter((word) => word.length < 20 && !word.includes(' '));
     const prompts: Record<Language, string> = {
         en: `Fill in the missing word: "${vocab.meanings.en}"`,
@@ -241,9 +242,9 @@ function generateCloze(id: string, vocab: VocabEntry, lang: Language, pool: Voca
     };
 }
 
-function generateTrueFalse(id: string, vocab: VocabEntry, lang: Language, pool: VocabEntry[], rng: () => number): Question {
+function generateTrueFalse(id: string, vocab: VocabEntry, lang: Language, pool: VocabEntry[], rng: () => number, poolSource: VocabEntry[]): Question {
     const truthful = (rng() * 2) < 1;
-    const distractor = getDistractors(vocab, 4, pool, rng)
+    const distractor = getDistractors(vocab, 4, pool, rng, poolSource)
         .map((entry) => entry.meanings[lang])
         .find((meaning) => optionKey(meaning) !== optionKey(vocab.meanings[lang]));
     const shown = truthful || !distractor ? vocab.meanings[lang] : distractor;
@@ -266,14 +267,14 @@ function generateTrueFalse(id: string, vocab: VocabEntry, lang: Language, pool: 
     };
 }
 
-function picturedEntries(excludeId: string): VocabEntry[] {
-    return vocabulary.filter((entry) => entry.id !== excludeId && pictureFor(entry.id));
+function picturedEntries(excludeId: string, poolSource: VocabEntry[]): VocabEntry[] {
+    return poolSource.filter((entry) => entry.id !== excludeId && pictureFor(entry.id));
 }
 
-function generateTapPicture(id: string, vocab: VocabEntry, lang: Language, rng: () => number, showLabels: boolean): Question | null {
+function generateTapPicture(id: string, vocab: VocabEntry, lang: Language, rng: () => number, showLabels: boolean, poolSource: VocabEntry[]): Question | null {
     const correct = pictureFor(vocab.id);
     if (!correct) return null;
-    const distractors = shuffle(picturedEntries(vocab.id), rng).slice(0, 3);
+    const distractors = shuffle(picturedEntries(vocab.id, poolSource), rng).slice(0, 3);
     if (distractors.length < 3) return null;
     const tiles = shuffle([vocab, ...distractors], rng);
     const prompts: Record<Language, string> = {
@@ -294,10 +295,10 @@ function generateTapPicture(id: string, vocab: VocabEntry, lang: Language, rng: 
     };
 }
 
-function generatePictureWord(id: string, vocab: VocabEntry, lang: Language, rng: () => number): Question | null {
+function generatePictureWord(id: string, vocab: VocabEntry, lang: Language, rng: () => number, poolSource: VocabEntry[]): Question | null {
     const correct = pictureFor(vocab.id);
     if (!correct) return null;
-    const distractors = shuffle(picturedEntries(vocab.id), rng).slice(0, 3);
+    const distractors = shuffle(picturedEntries(vocab.id, poolSource), rng).slice(0, 3);
     if (distractors.length < 3) return null;
     const answer = displayPap(vocab);
     const prompts: Record<Language, string> = {
@@ -334,9 +335,9 @@ function generateMatch(id: string, items: VocabEntry[], lang: Language, rng: () 
     };
 }
 
-function generateDialogue(id: string, conv: Conversation, lang: Language, lessonVocab: VocabEntry[], rng: () => number): Question {
+function generateDialogue(id: string, conv: Conversation, lang: Language, lessonVocab: VocabEntry[], rng: () => number, genericNo: string): Question {
     const correctLine = conv.lines.find((line) => line.isInteractive) || conv.lines[conv.lines.length - 1];
-    const generic = ['Mi no sa.', 'Danki.', 'Ata aki.', 'Si, sigur.', 'Nò, dispensami.'];
+    const generic = ['Mi no sa.', 'Danki.', 'Ata aki.', 'Si, sigur.', genericNo];
     const fromLesson = lessonVocab
         .filter((entry) => entry.type === 'sentence' || entry.type === 'phrase')
         .map((entry) => displayPap(entry));
@@ -365,24 +366,26 @@ function buildQuestion(
     pool: VocabEntry[],
     lessonId: string,
     showLabels: boolean,
+    poolSource: VocabEntry[],
+    grammar: string[],
 ): Question | null {
     const rng = rngFor(`${lessonId}:${lang}:${vocab.id}:${kind}`);
     const id = `q-${vocab.id}-${kind}`;
-    if (kind === 'multiple-choice') return tagQuestion(generateMultipleChoice(id, vocab, lang, pool, rng), vocab.id);
-    if (kind === 'translate') return tagQuestion(generateTranslate(id, vocab, lang, pool, rng), vocab.id);
+    if (kind === 'multiple-choice') return tagQuestion(generateMultipleChoice(id, vocab, lang, pool, rng, poolSource), vocab.id);
+    if (kind === 'translate') return tagQuestion(generateTranslate(id, vocab, lang, pool, rng, poolSource), vocab.id);
     if (kind === 'spelling') return tagQuestion(generateSpelling(id, vocab, lang), vocab.id);
     if (kind === 'order') {
         if (!displayPap(vocab).includes(' ')) return null;
         return tagQuestion(generateOrder(id, vocab, lang, rng), vocab.id);
     }
-    if (kind === 'cloze') return tagQuestion(generateCloze(id, vocab, lang, pool, rng), vocab.id);
-    if (kind === 'true-false') return tagQuestion(generateTrueFalse(id, vocab, lang, pool, rng), vocab.id);
+    if (kind === 'cloze') return tagQuestion(generateCloze(id, vocab, lang, pool, rng, poolSource, grammar), vocab.id);
+    if (kind === 'true-false') return tagQuestion(generateTrueFalse(id, vocab, lang, pool, rng, poolSource), vocab.id);
     if (kind === 'tap-picture') {
-        const built = generateTapPicture(id, vocab, lang, rng, showLabels);
+        const built = generateTapPicture(id, vocab, lang, rng, showLabels, poolSource);
         return built ? tagQuestion(built, vocab.id) : null;
     }
     if (kind === 'picture-word') {
-        const built = generatePictureWord(id, vocab, lang, rng);
+        const built = generatePictureWord(id, vocab, lang, rng, poolSource);
         return built ? tagQuestion(built, vocab.id) : null;
     }
     return null;
@@ -560,22 +563,29 @@ function orderedEntries(entries: VocabEntry[]): VocabEntry[] {
     return [...entries].sort((a, b) => rank(a) - rank(b));
 }
 
-export const generateLesson = (config: LessonConfig, userLang: Language = 'en'): Lesson => {
-    const lessonVocab = orderedEntries(selectEntries(config));
+export const generateLesson = (config: LessonConfig, userLang: Language = 'en', variant: IslandVariant = 'curacao'): Lesson => {
+    const chosen = resolvedVariant(variant);
+    const poolSource = vocabularyFor(chosen);
+    const byId = new Map(poolSource.map((entry) => [entry.id, entry]));
+    const lessonVocab = orderedEntries(selectEntries(config).map((entry) => byId.get(entry.id) ?? entry));
     const review = config.role === 'review';
     const lessonSalt = hashSalt(config.id);
+    const grammar = chosen === 'aruba' ? ['ta', 'tin', 'bay', 'kier', 'por', 'a', 'lo'] : ['ta', 'tin', 'bai', 'kièr', 'por', 'a', 'lo'];
+    const genericNo = chosen === 'aruba' ? 'No, dispensami.' : 'Nò, dispensami.';
+    const dialogueSource = conversationsFor(chosen);
 
     const lists = lessonVocab.map((entry, index) => {
         const kinds = kindsFor(entry, index, lessonSalt, review);
         return kinds
-            .map((kind) => buildQuestion(kind, entry, userLang, lessonVocab, config.id, config.level === 'A1'))
+            .map((kind) => buildQuestion(kind, entry, userLang, lessonVocab, config.id, config.level === 'A1', poolSource, grammar))
             .filter((question): question is Question => question !== null);
     }).filter((list) => list.length > 0);
 
     let questions = mixQuestions(lists);
-    const dialogueQuestions = dialoguesFor(config).map((conversation, index) => (
-        generateDialogue(`q-dial-${conversation.id}-${index}`, conversation, userLang, lessonVocab, rngFor(`${config.id}:${userLang}:dialogue:${conversation.id}`))
-    ));
+    const dialogueQuestions = dialoguesFor(config).map((conversation, index) => {
+        const localized = dialogueSource.find((item) => item.id === conversation.id) ?? conversation;
+        return generateDialogue(`q-dial-${conversation.id}-${index}`, localized, userLang, lessonVocab, rngFor(`${config.id}:${userLang}:dialogue:${conversation.id}`), genericNo);
+    });
 
     const matched = matchItems(lessonVocab, userLang, rngFor(`${config.id}:${userLang}:match-pick`));
     const room = LESSON_MAX + (baseSize(lessonVocab) + dialogueQuestions.length === LESSON_MAX + 1 ? 1 : 0);
@@ -594,14 +604,14 @@ export const generateLesson = (config: LessonConfig, userLang: Language = 'en'):
         questions = placeExtra(questions, dialogue, at);
     });
 
-    greetingPhotoQuestions(config, userLang).forEach((extra, index) => {
+    greetingPhotoQuestions(config, userLang, poolSource).forEach((extra, index) => {
         if (questions.length >= LESSON_MAX) return;
         questions = placeExtra(questions, extra, 1 + index * 2);
     });
 
     const withTips = applyTips(repairOrder(questions), lessonVocab);
 
-    return {
+    return localizeLesson({
         id: config.id,
         category: config.category,
         level: config.level,
@@ -609,7 +619,7 @@ export const generateLesson = (config: LessonConfig, userLang: Language = 'en'):
         topic: config.topic,
         description: config.description,
         questions: withTips,
-    };
+    }, chosen, userLang);
 }
 
 function hashSalt(value: string): number {
@@ -635,56 +645,61 @@ function applyTips(questions: Question[], entries: VocabEntry[]): Question[] {
 export function questionForPractice(
     mistake: { question: Question; sourceId?: string },
     lang: Language,
+    variant: IslandVariant = 'curacao',
 ): Question {
+    const chosen = resolvedVariant(variant);
+    const poolSource = vocabularyFor(chosen);
     const sourceId = mistake.sourceId ?? mistake.question.sourceId;
     const type = mistake.question.type;
     const id = mistake.question.id;
     const sourceIds = mistake.question.sourceIds;
+    const grammar = chosen === 'aruba' ? ['ta', 'tin', 'bay', 'kier', 'por', 'a', 'lo'] : ['ta', 'tin', 'bai', 'kièr', 'por', 'a', 'lo'];
+    const genericNo = chosen === 'aruba' ? 'No, dispensami.' : 'Nò, dispensami.';
 
     if (type === 'match') {
         const ids = sourceIds ?? (sourceId ? [sourceId] : []);
         const entries = ids
-            .map((itemId) => vocabulary.find((entry) => entry.id === itemId))
+            .map((itemId) => poolSource.find((entry) => entry.id === itemId))
             .filter((entry): entry is VocabEntry => !!entry);
         if (entries.length >= 2) {
             const rebuilt = generateMatch(id, entries, lang, rngFor(`${id}:${lang}:match`));
-            return { ...rebuilt, id, sourceId: entries[0].id, sourceIds: entries.map((entry) => entry.id) };
+            return localizeQuestion({ ...rebuilt, id, sourceId: entries[0].id, sourceIds: entries.map((entry) => entry.id) }, chosen, lang);
         }
     }
 
-    if (!sourceId) return mistake.question;
-    const vocab = vocabulary.find((entry) => entry.id === sourceId);
+    if (!sourceId) return localizeQuestion(mistake.question, chosen, lang);
+    const vocab = poolSource.find((entry) => entry.id === sourceId);
     if (vocab && type !== 'dialogue') {
-        const pool = vocabulary.filter((entry) => entry.category === vocab.category);
+        const pool = poolSource.filter((entry) => entry.category === vocab.category);
         const rng = rngFor(`${id}:${lang}:${type}`);
         const built = (() => {
             switch (type) {
                 case 'order':
                     return generateOrder(id, vocab, lang, rng);
                 case 'cloze':
-                    return generateCloze(id, vocab, lang, pool, rng);
+                    return generateCloze(id, vocab, lang, pool, rng, poolSource, grammar);
                 case 'spelling':
                     return generateSpelling(id, vocab, lang);
                 case 'translate':
-                    return generateTranslate(id, vocab, lang, pool, rng);
+                    return generateTranslate(id, vocab, lang, pool, rng, poolSource);
                 case 'multiple-choice':
-                    return generateMultipleChoice(id, vocab, lang, pool, rng);
+                    return generateMultipleChoice(id, vocab, lang, pool, rng, poolSource);
                 case 'true-false':
-                    return generateTrueFalse(id, vocab, lang, pool, rng);
+                    return generateTrueFalse(id, vocab, lang, pool, rng, poolSource);
                 case 'tap-picture':
-                    return generateTapPicture(id, vocab, lang, rng, Boolean(mistake.question.pictures?.some((tile) => tile.label)));
+                    return generateTapPicture(id, vocab, lang, rng, Boolean(mistake.question.pictures?.some((tile) => tile.label)), poolSource);
                 case 'picture-word':
-                    return generatePictureWord(id, vocab, lang, rng);
+                    return generatePictureWord(id, vocab, lang, rng, poolSource);
                 default:
                     return null;
             }
         })();
-        if (built) return { ...built, id, sourceId, sourceIds: [sourceId] };
+        if (built) return localizeQuestion({ ...built, id, sourceId, sourceIds: [sourceId] }, chosen, lang);
     }
 
-    const conversation = conversations.find((entry) => entry.id === sourceId);
+    const conversation = conversationsFor(chosen).find((entry) => entry.id === sourceId);
     if (conversation && type === 'dialogue') {
-        return { ...generateDialogue(id, conversation, lang, vocabulary, rngFor(`${id}:${lang}:dialogue`)), id, sourceId };
+        return localizeQuestion({ ...generateDialogue(id, conversation, lang, poolSource, rngFor(`${id}:${lang}:dialogue`), genericNo), id, sourceId }, chosen, lang);
     }
-    return mistake.question;
+    return localizeQuestion(mistake.question, chosen, lang);
 }

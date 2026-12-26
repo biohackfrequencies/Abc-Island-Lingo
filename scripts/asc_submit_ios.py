@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Prepare and submit ABC Island Lingo iOS 1.0.4 for App Store review.
+"""Prepare and submit ABC Island Lingo iOS 1.0.5 for App Store review.
 
 Talks only to app 6757818698 (bundle id com.papiamentolearn.app). A status
 run reads the version, build, and screenshot sets. A submit run is refused
-unless the confirmation value is exactly submit-1.0.4. A release run is refused
-unless the confirmation value is exactly release-1.0.4, and it only releases
-the approved iOS 1.0.4 version while Apple is waiting for the developer.
+unless the confirmation value is exactly submit-1.0.5. A release run is refused
+unless the confirmation value is exactly release-1.0.5, and it only releases
+the approved iOS 1.0.5 version while Apple is waiting for the developer.
 
 The iPhone 6.9" slot is the asset-library placement group that accepts
 1320x2868 screenshots. Apple's deprecated screenshot-set enum for that same
@@ -31,11 +31,10 @@ from typing import Any, Callable
 
 APP_ID = "6757818698"
 BUNDLE_ID = "com.papiamentolearn.app"
-VERSION = "1.0.4"
-BUILD_NUMBER = "17"
-CONFIRM_VALUE = "submit-1.0.4"
-RELEASE_CONFIRM = "release-1.0.4"
-VERSION_ID = "59a5f305-3f99-4215-a3a8-110cf4074806"
+VERSION = "1.0.5"
+BUILD_NUMBER = "18"
+CONFIRM_VALUE = "submit-1.0.5"
+RELEASE_CONFIRM = "release-1.0.5"
 RELEASE_STATE = "PENDING_DEVELOPER_RELEASE"
 CONFIRM_FOR_MODE = {
     "submit": CONFIRM_VALUE,
@@ -83,7 +82,6 @@ ALREADY_MOVING_STATES = frozenset(
         "ACCEPTED",
     }
 )
-COPYABLE_RELEASE_TYPES = frozenset({"MANUAL", "AFTER_APPROVAL"})
 LIVE_VERSION_STATES = frozenset({"READY_FOR_SALE", "READY_FOR_DISTRIBUTION"})
 IN_FLIGHT_SUBMISSIONS = frozenset(
     {
@@ -97,7 +95,7 @@ IN_FLIGHT_SUBMISSIONS = frozenset(
 ASSET_READY_STATES = frozenset({"PREPARE_FOR_SUBMISSION", "APPROVED", "COMPLETE"})
 ROOT = Path(__file__).resolve().parents[1]
 SHOT_ROOT = ROOT / "app-store" / "ios" / "1.0.4" / "screenshots"
-NOTES_ROOT = ROOT / "app-store" / "ios" / "1.0.4" / "whats-new"
+NOTES_ROOT = ROOT / "app-store" / "ios" / "1.0.5" / "whats-new"
 
 SendFunc = Callable[[str, str, dict[str, str], bytes | None, int], tuple[int, Any, bytes]]
 
@@ -778,7 +776,7 @@ def list_versions(client: Client) -> list[dict[str, Any]]:
 def find_target(versions: list[dict[str, Any]]) -> dict[str, Any] | None:
     matches = [version for version in versions if version["version"] == VERSION]
     if len(matches) > 1:
-        die("More than one iOS version is numbered 1.0.4. Nothing further was changed.")
+        die("More than one iOS version is numbered 1.0.5. Nothing further was changed.")
     return matches[0] if matches else None
 
 
@@ -820,7 +818,7 @@ def ensure_version(client: Client) -> tuple[dict[str, Any], list[dict[str, Any]]
     if target["state"] in ALREADY_MOVING_STATES:
         die(
             f"iOS {VERSION} is already {target['state']}. "
-            "This workflow will not withdraw it or create another 1.0.4."
+            "This workflow will not withdraw it or create another 1.0.5."
         )
     if not version_is_editable(target["state"]):
         die(f"iOS {VERSION} is {target['state'] or 'in an unknown state'}, so it was not edited.")
@@ -862,7 +860,7 @@ def update_whats_new(client: Client, version_id: str, notes: dict[str, str]) -> 
     if missing:
         present = ", ".join(sorted(by_locale)) or "none"
         die(
-            "Version 1.0.4 has no localization for "
+            "Version 1.0.5 has no localization for "
             + ", ".join(missing)
             + f". Existing locales: {present}. No localization was created."
         )
@@ -889,14 +887,14 @@ def update_whats_new(client: Client, version_id: str, notes: dict[str, str]) -> 
 def fill_empty_version_fields(client: Client, target: dict[str, Any], versions: list[dict[str, Any]]) -> dict[str, Any]:
     template = template_version(versions, target["id"])
     attributes: dict[str, Any] = {}
-    if not target.get("release_type") and template and template.get("release_type") in COPYABLE_RELEASE_TYPES:
-        attributes["releaseType"] = template["release_type"]
-        print(f"Set releaseType to {template['release_type']} to match iOS {template['version']}.")
-    elif not target.get("release_type") and template and template.get("release_type") == "SCHEDULED":
+    if target.get("release_type") and target["release_type"] != "MANUAL":
         die(
-            "Version 1.0.4 has no release option, and the previous version is scheduled. "
-            "This workflow will not pick a new release date."
+            f"Version 1.0.5 releaseType is {target['release_type']}, not MANUAL. "
+            "Apple must hold this version until it is released by hand. Nothing was submitted."
         )
+    if not target.get("release_type"):
+        attributes["releaseType"] = "MANUAL"
+        print("Set releaseType to MANUAL so Apple holds 1.0.5 until it is released by hand.")
     if not (target.get("copyright") or "").strip() and template and (template.get("copyright") or "").strip():
         attributes["copyright"] = template["copyright"]
         print(f"Copied the copyright line from iOS {template['version']}.")
@@ -1620,7 +1618,7 @@ def submit_review(client: Client, version_id: str) -> None:
     items = list_items(client, submission_id)
     if not submission_is_only_this_version(items, version_id):
         die(
-            "Refusing to submit because the review submission is not limited to iOS 1.0.4 ("
+            "Refusing to submit because the review submission is not limited to iOS 1.0.5 ("
             + describe_items(items)
             + ")."
         )
@@ -1733,7 +1731,7 @@ def validate_local_files() -> None:
     for locale, rows in shots.items():
         if [row["name"] for row in rows] != list(EXPECTED_SCREENSHOTS):
             die(f"Screenshot order for {locale} is not filename order.")
-    print("Local 1.0.4 screenshots and What's New text match the files in this repository.")
+    print("Local screenshots and 1.0.5 What's New text match the files in this repository.")
 
 
 def check_key_material() -> tuple[str, str, str]:
@@ -1804,23 +1802,21 @@ def run_submit(client: Client) -> None:
     versions = list_versions(client)
     current = find_target(versions)
     if current is None or current["id"] != target["id"]:
-        die("Version 1.0.4 disappeared before submission. Nothing was submitted.")
+        die("Version 1.0.5 disappeared before submission. Nothing was submitted.")
     if current["state"] in ALREADY_MOVING_STATES:
-        die(f"Version 1.0.4 moved to {current['state']} before submission. Nothing further was submitted.")
+        die(f"Version 1.0.5 moved to {current['state']} before submission. Nothing further was submitted.")
     submit_review(client, target["id"])
 
 
 def release_version(client: Client) -> None:
-    """Release the approved iOS 1.0.4 version. This creates no other App Store change."""
+    """Release the approved iOS 1.0.5 version. This creates no other App Store change."""
     load_app(client)
     versions = list_versions(client)
     target = find_target(versions)
     if target is None:
         die(f"No iOS version {VERSION} exists. Nothing was released.")
-    if target["id"] != VERSION_ID:
-        die(
-            f"iOS {VERSION} is {target['id']}, not the approved version {VERSION_ID}. Nothing was released."
-        )
+    if target["version"] != VERSION:
+        die(f"iOS version {target['version']} is not {VERSION}. Nothing was released.")
     state = target["state"]
     if state in {
         "PROCESSING_FOR_APP_STORE",
@@ -1840,17 +1836,17 @@ def release_version(client: Client) -> None:
             "data": {
                 "type": "appStoreVersionReleaseRequests",
                 "relationships": {
-                    "appStoreVersion": {"data": {"type": "appStoreVersions", "id": VERSION_ID}}
+                    "appStoreVersion": {"data": {"type": "appStoreVersions", "id": target["id"]}}
                 }
             }
         },
     )
     request_id = (created.get("data") or {}).get("id") or "created"
-    print(f"Released iOS {VERSION} ({VERSION_ID}). Release request {request_id}.")
+    print(f"Released iOS {VERSION} ({target['id']}). Release request {request_id}.")
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Submit ABC Island Lingo iOS 1.0.4, or report its status.")
+    parser = argparse.ArgumentParser(description="Submit ABC Island Lingo iOS 1.0.5, or report its status.")
     parser.add_argument("--mode", default=os.environ.get("SUBMIT_MODE", "status"))
     parser.add_argument("--confirm", default=os.environ.get("SUBMIT_CONFIRM", ""))
     parser.add_argument("--self-check", action="store_true")
@@ -1888,7 +1884,7 @@ def _main(argv: list[str] | None = None) -> None:
         run_submit(make_client(True))
         return
     if mode == "release":
-        print(f"Confirmation accepted. Releasing ABC Island Lingo {VERSION} ({VERSION_ID}).")
+        print(f"Confirmation accepted. Releasing ABC Island Lingo {VERSION}.")
         release_version(make_client(True))
         return
     print("Status only. Nothing will be changed.")

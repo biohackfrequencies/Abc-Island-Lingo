@@ -41,3 +41,19 @@ test('an older save still receives XP for lessons it already finished', () => {
     assert.deepEqual(migrated.completedLessons, ['l1-basics']);
     assert.equal(migrated.displayName, 'Learner');
 });
+
+test('a finished holiday lesson stays in saved progress after that lesson is removed', () => {
+    const migrated = migratePersistedState({
+        language: 'en',
+        isPremium: true,
+        completedLessons: ['l1-basics', 'season-bon-pasku'],
+        xp: 30,
+        streak: 1,
+        lastStudyDate: '2026-12-20',
+        displayName: 'Learner',
+        mistakes: [],
+    }, 5);
+    assert.deepEqual(migrated.completedLessons, ['l1-basics', 'season-bon-pasku']);
+    assert.equal(migrated.xp, 30);
+    assert.equal(migrated.isPremium, true);
+});

@@ -2,6 +2,7 @@ import React from 'react';
 import { Info, MessageCircle, Music, Trees, Utensils } from 'lucide-react';
 import { cultureCopy, type CultureCopy } from '../i18n/culture';
 import { messages } from '../i18n/messages';
+import { localizePapiamento, resolvedVariant } from '../lib/island';
 import { useStore } from '../store/useStore';
 
 const icons: Record<CultureCopy['insights'][number]['icon'], React.ReactNode> = {
@@ -20,6 +21,7 @@ const iconTone: Record<CultureCopy['insights'][number]['icon'], string> = {
 
 export const Culture: React.FC = () => {
     const language = useStore((state) => state.language) ?? 'en';
+    const variant = resolvedVariant(useStore((state) => state.islandVariant));
     const copy = messages[language];
     const content = cultureCopy[language];
 
@@ -92,7 +94,7 @@ export const Culture: React.FC = () => {
                 <div className="bg-slate-800 rounded-3xl overflow-hidden divide-y divide-slate-700/50 border border-slate-700">
                     {content.phrases.map((phrase) => (
                         <div key={phrase.pap} className="p-4">
-                            <h4 className="font-bold text-white text-lg">{phrase.pap}</h4>
+                            <h4 className="font-bold text-white text-lg">{localizePapiamento(phrase.pap, variant)}</h4>
                             <p className="text-gray-400 text-sm">{phrase.gloss}</p>
                         </div>
                     ))}

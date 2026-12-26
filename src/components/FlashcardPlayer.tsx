@@ -5,6 +5,8 @@ import { pictureFor } from '../data/pictures';
 import { requeue, sessionQueue } from '../lib/flashcardBoxes';
 import { deckById, vocabForCard } from '../lib/flashcards';
 import { displayPap } from '../utils/coursePlan';
+import { resolvedVariant } from '../lib/island';
+import { localizeVocabEntry } from '../lib/variantContent';
 import { messages } from '../i18n/messages';
 import { useStore } from '../store/useStore';
 import { PaywallCard } from './PaywallCard';
@@ -44,6 +46,7 @@ const FlashShell: React.FC<{ label: string; trailing?: React.ReactNode; children
 export const FlashcardPlayer: React.FC = () => {
     const { deckId = '' } = useParams();
     const language = useStore((state) => state.language) ?? 'en';
+    const variant = resolvedVariant(useStore((state) => state.islandVariant));
     const isPremium = useStore((state) => state.isPremium);
     const mistakes = useStore((state) => state.mistakes);
     const progress = useStore((state) => state.flashcards);
@@ -62,7 +65,8 @@ export const FlashcardPlayer: React.FC = () => {
 
     const cards = queue ?? due;
     const cardId = cards[0];
-    const entry = cardId ? vocabForCard(cardId) : undefined;
+    const rawEntry = cardId ? vocabForCard(cardId) : undefined;
+    const entry = rawEntry ? localizeVocabEntry(rawEntry, variant) : undefined;
     const picture = cardId ? pictureFor(cardId) : undefined;
 
     if (!deck) {

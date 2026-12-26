@@ -8,7 +8,7 @@ export interface RecordingRow {
     english: string;
 }
 
-/** Course vocabulary first, then holiday phrases. Cloze braces are left out so the line can be spoken. */
+/** Course vocabulary. Cloze braces are left out so the line can be spoken. */
 export function recordingRows(): RecordingRow[] {
     const rows: RecordingRow[] = vocabulary.map((entry) => ({
         id: entry.id,

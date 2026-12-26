@@ -283,19 +283,27 @@ export function readCachedSeasonalContent(): SeasonalContent | null {
     try {
         const raw = store.getItem(CACHE_KEY);
         if (!raw) return null;
-        return validateSeasonalContent(JSON.parse(raw));
+        const parsed = validateSeasonalContent(JSON.parse(raw));
+        return parsed ? withoutRetiredLessons(parsed) : null;
     } catch {
         return null;
     }
+}
+
+/** The Christmas lesson is retired. A cached or remote copy must not bring it back. */
+const RETIRED_SEASONAL_IDS = new Set(['season-bon-pasku']);
+
+function withoutRetiredLessons(content: SeasonalContent): SeasonalContent {
+    return { lessons: content.lessons.filter((lesson) => !RETIRED_SEASONAL_IDS.has(lesson.id)) };
 }
 
 const parsedBundle = validateSeasonalContent(bundledFile);
 if (!parsedBundle) {
     throw new Error('content/seasonal.json is not valid seasonal content');
 }
-const bundled: SeasonalContent = parsedBundle;
+const bundled: SeasonalContent = withoutRetiredLessons(parsedBundle);
 
-let active: SeasonalContent = readCachedSeasonalContent() ?? bundled;
+let active: SeasonalContent = withoutRetiredLessons(readCachedSeasonalContent() ?? bundled);
 const listeners = new Set<(content: SeasonalContent) => void>();
 let refreshPromise: Promise<void> | null = null;
 
@@ -312,16 +320,16 @@ export function getSeasonalLesson(id: string): SeasonalLesson | null {
 }
 
 function publish(content: SeasonalContent) {
-    active = content;
+    active = withoutRetiredLessons(content);
     const store = storage();
     if (store) {
         try {
-            store.setItem(CACHE_KEY, JSON.stringify(content));
+            store.setItem(CACHE_KEY, JSON.stringify(active));
         } catch {
             // The in-memory copy still works for this visit.
         }
     }
-    listeners.forEach((listener) => listener(content));
+    listeners.forEach((listener) => listener(active));
 }
 
 export function subscribeSeasonalContent(listener: (content: SeasonalContent) => void): () => void {

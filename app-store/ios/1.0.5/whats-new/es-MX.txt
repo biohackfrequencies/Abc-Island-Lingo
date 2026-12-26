@@ -1,0 +1,3 @@
+- Nuevo: elige papiamento de Aruba o papiamentu de Bonaire y Curazao. Puedes cambiar la ortografía después en Perfil.
+- La lección de Navidad y Año Nuevo ya no está en la app.
+- Pequeñas mejoras y correcciones.

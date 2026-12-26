@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Check, Lock, Star } from 'lucide-react';
 import { lessons } from '../data/lessons';
 import { formatCompleted, messages, sectionTitle, unitTitle } from '../i18n/messages';
+import { resolvedVariant } from '../lib/island';
+import { localizeLessonConfig } from '../lib/variantContent';
 import { isLessonLocked } from '../lib/progress';
 import { useStore } from '../store/useStore';
 import { PaywallCard } from './PaywallCard';
@@ -17,6 +19,7 @@ const levelBadge: Record<string, string> = {
 
 export const LessonCatalog: React.FC<{ showPaywall?: boolean }> = ({ showPaywall = true }) => {
     const language = useStore((state) => state.language) ?? 'en';
+    const islandVariant = resolvedVariant(useStore((state) => state.islandVariant));
     const completedLessons = useStore((state) => state.completedLessons);
     const isPremium = useStore((state) => state.isPremium);
     const copy = messages[language];
@@ -74,7 +77,8 @@ export const LessonCatalog: React.FC<{ showPaywall?: boolean }> = ({ showPaywall
 
                         <div className="space-y-4 relative">
                             {!unitLocked && <div className="absolute left-[22px] top-4 bottom-4 w-1 bg-slate-800 -z-10 rounded-full" />}
-                            {unitLessons.map((lesson) => {
+                            {unitLessons.map((rawLesson) => {
+                                const lesson = localizeLessonConfig(rawLesson, islandVariant);
                                 const isCompleted = done.has(lesson.id);
                                 const body = (
                                     <div className="flex items-center gap-4">
