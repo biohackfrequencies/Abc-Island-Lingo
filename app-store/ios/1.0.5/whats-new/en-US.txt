@@ -1,0 +1,3 @@
+- New: choose Aruba Papiamento or Bonaire and Curaçao Papiamentu. You can change the spelling later in Profile.
+- The Christmas and New Year lesson is no longer in the app.
+- Small fixes and improvements.

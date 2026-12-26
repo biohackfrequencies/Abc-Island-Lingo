@@ -9,7 +9,6 @@ import { formatDays, formatReviewCount, messages } from '../i18n/messages';
 import { useStore } from '../store/useStore';
 import { LessonCatalog } from './LessonCatalog';
 import { PaywallCard } from './PaywallCard';
-import { HolidayBanner, HolidayLessonLinks } from './HolidayLesson';
 import { PhraseOfTheWeek, RemoteLessonList } from './RemoteLessons';
 
 export const Dashboard: React.FC = () => {
@@ -88,8 +87,6 @@ export const Dashboard: React.FC = () => {
                 </section>
             )}
 
-            <HolidayBanner />
-
             <PhraseOfTheWeek />
 
             <div className="px-6 mb-8">
@@ -152,7 +149,6 @@ export const Dashboard: React.FC = () => {
             )}
 
             <div className="px-6 pb-6">
-                <HolidayLessonLinks variant="home" />
                 <RemoteLessonList />
                 <LessonCatalog showPaywall={!nextLocked} />
             </div>

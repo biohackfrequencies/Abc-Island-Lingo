@@ -26,7 +26,7 @@ test('the recording script lists every course phrase and every holiday phrase', 
     }
     const file = readFileSync(new URL('../../docs/audio-recording-script.csv', import.meta.url), 'utf8');
     assert.equal(file, recordingCsv(rows));
-    assert.ok(rows.length >= vocabulary.length + 15);
+    assert.equal(rows.length, vocabulary.length);
 
     const script = readFileSync(new URL('../../docs/audio-reading-script.md', import.meta.url), 'utf8');
     assert.equal(script, readingScriptMarkdown(rows));

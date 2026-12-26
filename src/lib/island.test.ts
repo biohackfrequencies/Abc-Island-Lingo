@@ -66,15 +66,8 @@ test('both variants generate lessons whose answers match the selected spelling',
 });
 
 test('holiday and remote content convert for Aruba without changing the cached source text', () => {
-    const seasonal = getBundledSeasonalContent();
-    const arubaSeason = localizeSeasonalContent(seasonal, 'aruba');
-    assert.equal(seasonal.lessons[0].title, 'Bon Pasku i Felis Aña Nobo!');
-    assert.equal(arubaSeason.lessons[0].title, 'Bon Pasco y Feliz Aña Nobo!');
-    assert.equal(arubaSeason.lessons[0].phrases.find((phrase) => phrase.id === 'hol-bela')?.papiamento, 'Bela');
-    assert.equal(arubaSeason.lessons[0].phrases.find((phrase) => phrase.id === 'hol-ferf-kas')?.papiamento, 'Verf cas');
-    const order = arubaSeason.lessons[0].questions.find((question) => question.type === 'order' && question.answer.includes('Pasco y'));
-    assert.ok(order?.options?.includes('y'));
-    assert.equal(order?.options?.includes('i'), false);
+    assert.deepEqual(getBundledSeasonalContent().lessons, []);
+    assert.deepEqual(localizeSeasonalContent(getBundledSeasonalContent(), 'aruba').lessons, []);
 
     const remote = getActiveRemoteContent();
     const arubaRemote = localizeRemoteContent(remote, 'aruba');
